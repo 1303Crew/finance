@@ -28,25 +28,30 @@
       throw new Error('Выберите фото размером до 20 МБ.');
     if (file.type && !file.type.startsWith('image/'))
       throw new Error('Выберите изображение чека.');
-    const url = URL.createObjectURL(file);
-    try {
-      const image = new Image();
-      image.src = url;
-      try { await image.decode(); }
-      catch { throw new Error('Не удалось открыть фото. Попробуйте JPEG, PNG или снимок экрана.'); }
-      const scale = Math.min(1, 2600 / Math.max(image.naturalWidth, image.naturalHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-      const ctx = canvas.getContext('2d', {alpha:false});
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-      return await new Promise((resolve, reject) => canvas.toBlob(
-        blob => blob ? resolve(blob) : reject(new Error('Не удалось подготовить фото.')),
-        'image/png'
-      ));
-    } finally { URL.revokeObjectURL(url); }
+    const encoded = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('Не удалось прочитать файл чека.'));
+      reader.readAsDataURL(file);
+    });
+    const image = await new Promise((resolve, reject) => {
+      const picture = new Image();
+      picture.onload = () => resolve(picture);
+      picture.onerror = () => reject(new Error('Не удалось открыть фото. Попробуйте JPEG, PNG или снимок экрана.'));
+      picture.src = encoded;
+    });
+    const scale = Math.min(1, 2600 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const ctx = canvas.getContext('2d', {alpha:false});
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return await new Promise((resolve, reject) => canvas.toBlob(
+      blob => blob ? resolve(blob) : reject(new Error('Не удалось подготовить фото.')),
+      'image/png'
+    ));
   }
 
   async function recognize(file, signal, progress) {
