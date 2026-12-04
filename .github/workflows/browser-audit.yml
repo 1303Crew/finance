@@ -268,7 +268,7 @@ jobs:
               assert.ok(checkedPath,'Expected verified synthetic backup');
               await source.goto(url+'finance-restore.html');
               await waitText(source,'#vaultTitle','Создайте мастер-пароль');
-              assert.match(await source.title(),/0\.8\.17/);
+              assert.match(await source.title(),/ПРОВЕРКА ВОССТАНОВЛЕНИЯ/);
               await visible(source,'#restoreForm');
               assert.ok(await source.locator('#restorePassword').evaluate(field=>parseFloat(getComputedStyle(field).fontSize)>=16));
               let recoveryPrompts=0;
