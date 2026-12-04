@@ -56,6 +56,22 @@ jobs:
           async function login(page,legacy=false){await visible(page,'#vaultForm');await waitText(page,'#vaultTitle','Разблокировка');await page.locator('#vaultPassword').fill(password);await page.locator('#vaultSubmit').click();if(legacy)await setupPin(page);else await visible(page,'.shell');}
           async function amount(page){await page.waitForFunction(()=>document.querySelector('#free')?.textContent.replace(/\s/g,'')==='204000₽');}
           async function restore(page,file,pwd){await page.locator('#restoreFile').setInputFiles(file);await page.locator('#restorePassword').fill(pwd);await page.locator('#restoreSubmit').click();}
+          async function verifiedBackup(page){
+            await page.locator('#backupPassword').fill(password);
+            await page.locator('#backupDownload').click();
+            await waitText(page,'#backupStatus','Копия проверена');
+            const saved=page.locator('#backupSave');
+            await visible(page,'#backupSave');
+            assert.match(await saved.getAttribute('href'),/^blob:/);
+            const download=page.waitForEvent('download');
+            await saved.click();
+            const file=await download;
+            assert.match(file.suggestedFilename(),/\.crewfin$/);
+            const path=join(mkdtempSync(join(tmpdir(),'crew-verified-')),'verified.crewfin');
+            await file.saveAs(path);
+            assert.ok(readFileSync(path).length>0);
+            return path;
+          }
           (async()=>{
             let browser,targetBrowser;
             try{
@@ -119,12 +135,8 @@ jobs:
                 await waitText(source,'#backupStatus','[unwrap]');
                 assert.equal(await source.locator('#backupPassword').inputValue(),'');
                 assert.equal(await source.locator('#backupPassword').getAttribute('type'),'password');
-                await source.locator('#backupPassword').fill(password);
-                const verified=source.waitForEvent('download');
-                await source.locator('#backupDownload').click();
-                checkedPath=join(mkdtempSync(join(tmpdir(),'crew-verified-')),'verified.crewfin');
-                await (await verified).saveAs(checkedPath);
-                await waitText(source,'#backupStatus','Копия проверена');
+                assert.equal(await source.locator('#backupSave').isVisible(),false);
+                checkedPath=await verifiedBackup(source);
                 assert.equal(await source.locator('#backupPassword').inputValue(),'');
                 console.log('PASS verified export rejects wrong password and saves readable backup');
               }
@@ -301,13 +313,16 @@ jobs:
               const firstIsolatedUrl=source.url();
               assert.match(firstIsolatedUrl,/copy=([a-f0-9]{32})$/);
               await login(source);
+              await source.locator('[data-nav="exchange"]').click();
+              const recoveredBackup=await verifiedBackup(source);
+              await source.locator('[data-nav="budget"]').click();
               await source.locator('[data-action="edit-budget"]').click();
               await source.locator('[name="income"]').fill('310000');
               await source.locator('form[data-form="budget"] button[type="submit"]').click();
               await newerAmount();
               await source.reload();
               await waitText(source,'#vaultTitle','Разблокировка');
-              await restore(source,checkedPath,password);
+              await restore(source,recoveredBackup,password);
               await waitText(source,'#vaultStatus','Копия восстановлена в новую базу');
               assert.notEqual(source.url(),firstIsolatedUrl);
               await source.reload();
