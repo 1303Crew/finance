@@ -173,8 +173,11 @@ jobs:
                 assert.ok(layout.gap>=0 && layout.gap<=12 && layout.right<=layout.viewport,JSON.stringify(layout));
               }
               await checkPasswordLayout();
-              await source.getByRole('link',{name:'Открыть отдельную тестовую базу 0.8.16'}).click();
+              const recoveryLink=page=>page.getByRole('link',{name:'Восстановить копию в новую базу'}).filter({visible:true});
+              assert.equal(await recoveryLink(source).getAttribute('href'),'./finance-restore-new.html');
+              await source.getByRole('link',{name:'Открыть тестовую базу'}).click();
               await waitText(source,'#vaultTitle','Создайте мастер-пароль');
+              assert.equal(await recoveryLink(source).getAttribute('href'),'./finance-restore-new.html');
               await checkPasswordLayout();
               const testPassword='  Independent synthetic test 7023!  ';
               await source.locator('#vaultPassword').fill(testPassword);
@@ -235,6 +238,7 @@ jobs:
                 assert.equal(layout.width,deviceWidth,section+' layout width');
                 assert.ok(layout.documentWidth<=deviceWidth && layout.left>=0 && layout.right<=deviceWidth,section+' '+JSON.stringify(layout));
               }
+              assert.equal(await recoveryLink(source).getAttribute('href'),'./finance-restore-new.html');
               console.log('PASS all main screens fit the mobile viewport after master-password login');
               assert.equal(await source.locator('#quickGate').isVisible(),false);
               await source.locator('#vaultLock').click();
@@ -288,7 +292,9 @@ jobs:
               await login(source);
               await newerAmount();
               console.log('PASS older backup restores into a fresh vault and preserves the newer vault');
-              await source.goto(url+'finance-restore-new.html');
+              await source.goto(url);
+              await waitText(source,'#vaultTitle','Разблокировка');
+              await recoveryLink(source).click();
               await waitText(source,'#vaultTitle','Выберите резервную копию');
               await restore(source,checkedPath,password);
               await waitText(source,'#vaultStatus','Копия восстановлена в новую базу');
