@@ -369,7 +369,7 @@ jobs:
               const externalRequests=[];
               await freshMain.context().route('**/*',route=>{
                 const request=route.request();
-                if(request.url().startsWith(url)&&request.method()==='GET')return route.continue();
+                if(/^(blob:|data:)/.test(request.url())||(request.url().startsWith(url)&&request.method()==='GET'))return route.continue();
                 externalRequests.push(new URL(request.url()).origin);
                 return route.abort();
               });
@@ -387,7 +387,7 @@ jobs:
               await freshMain.locator('#smartPhotoPicker').setInputFiles({name:'synthetic-receipt.png',mimeType:'image/png',buffer:Buffer.from(receipt,'base64')});
               await freshMain.locator('#smartReadReceipt').tap();
               try{await freshMain.locator('#smartPreview [data-smart-category]').waitFor({timeout:95000});}
-              catch(error){console.log('Synthetic OCR status',await freshMain.locator('#smartStatus').textContent());console.log('Synthetic OCR result',await freshMain.locator('#smartReceiptText pre').textContent());throw error;}
+              catch(error){console.log('Synthetic OCR status',await freshMain.locator('#smartStatus').textContent());console.log('Synthetic OCR result',await freshMain.locator('#smartReceiptText pre').textContent());console.log('OCR external request origins',externalRequests);throw error;}
               assert.match(await freshMain.locator('#smartText').inputValue(),/1250,00/);
               assert.equal(await freshMain.locator('#smartDate').inputValue(),'2026-12-04');
               assert.doesNotMatch(await freshMain.locator('#smartActual').textContent(),/1\s*250/);
