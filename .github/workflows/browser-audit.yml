@@ -1,0 +1,127 @@
+name: Browser regression audit
+on:
+  push:
+    branches:
+      - audit/browser-regression
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install test browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run isolated browser lifecycle
+        env:
+          AUDIT_BROWSER: ${{ matrix.browser }}
+        run: |
+          node <<'NODE'
+          const {execFileSync}=require('node:child_process');
+          const {readFileSync,mkdtempSync}=require('node:fs');
+          const {tmpdir}=require('node:os');
+          const {join}=require('node:path');
+          const {createServer}=require('node:http');
+          const assert=require('node:assert/strict');
+          const {chromium,webkit}=require('playwright');
+          const old=execFileSync('git',['show','5cce2c1a6c753d0a99490c5cee0276c8f6a5e359:index.html']);
+          const current=readFileSync('index.html');
+          let content=old;
+          const server=createServer((req,res)=>{
+            if(req.url!=='/finance/'){res.writeHead(404);res.end();return;}
+            res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+            res.end(content);
+          });
+          const password='Synthetic test only 12345!';
+          const pin='835194';
+          const waitText=(page,id,txt)=>page.waitForFunction(([id,txt])=>document.querySelector(id)?.textContent.includes(txt),[id,txt],{timeout:15000});
+          const visible=(page,id)=>page.locator(id).waitFor({state:'visible',timeout:15000});
+          async function digits(page,code){for(const k of code)await page.locator('[data-quick-key="'+k+'"]').click();}
+          async function setupPin(page){await visible(page,'#quickGate');await digits(page,pin+pin);await visible(page,'.shell');}
+          async function login(page){await visible(page,'#vaultForm');await waitText(page,'#vaultTitle','Разблокировка');await page.locator('#vaultPassword').fill(password);await page.locator('#vaultSubmit').click();await setupPin(page);}
+          async function amount(page){await page.waitForFunction(()=>document.querySelector('#free')?.textContent.replace(/\s/g,'')==='204000₽');}
+          async function restore(page,file,pwd){await page.locator('#restoreFile').setInputFiles(file);await page.locator('#restorePassword').fill(pwd);await page.locator('#restoreSubmit').click();}
+          (async()=>{
+            let browser;
+            try{
+              await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+              const url='http://127.0.0.1:'+server.address().port+'/finance/';
+              const type={chromium,webkit}[process.env.AUDIT_BROWSER];
+              browser=await type.launch();
+              const context=await browser.newContext({acceptDownloads:true});
+              const source=await context.newPage();
+              const errors=[];
+              source.on('pageerror',e=>errors.push(String(e)));
+              await source.goto(url);
+              await visible(source,'#vaultForm');
+              await source.locator('#vaultPassword').fill(password);
+              await source.locator('#vaultSubmit').click();
+              await source.locator('#vaultConfirm').fill('incorrect confirmation');
+              await source.locator('#vaultSubmit').click();
+              await waitText(source,'#vaultError','не совпадают');
+              await source.locator('#vaultConfirm').fill(password);
+              await source.locator('#vaultSubmit').click();
+              await setupPin(source);
+              console.log('PASS create encrypted database, reject mismatched confirmation');
+              await source.locator('[data-action="edit-budget"]').click();
+              await source.locator('[name="income"]').fill('300000');
+              await source.locator('form[data-form="budget"] button[type="submit"]').click();
+              await amount(source);
+              await source.locator('#vaultLock').click();
+              await visible(source,'#quickGate');
+              await digits(source,'000000');
+              await waitText(source,'#quickError','Неверный PIN');
+              await digits(source,pin);
+              await visible(source,'.shell');
+              await amount(source);
+              console.log('PASS PIN and persisted income');
+              await source.locator('[data-nav="exchange"]').click();
+              const dl=source.waitForEvent('download');
+              await source.locator('#backupDownload').click();
+              const path=join(mkdtempSync(join(tmpdir(),'crew-audit-')),'synthetic.crewfin.json');
+              await (await dl).saveAs(path);
+              await source.reload();
+              await login(source);
+              await amount(source);
+              console.log('PASS 0.8.6 master login after reload');
+              content=current;
+              await source.reload();
+              await login(source);
+              await amount(source);
+              console.log('PASS upgrade 0.8.6 to current version without data loss');
+              const targetContext=await browser.newContext();
+              const target=await targetContext.newPage();
+              target.on('pageerror',e=>errors.push(String(e)));
+              await target.goto(url);
+              await visible(target,'#vaultForm');
+              await target.locator('details').filter({has:target.locator('#restoreForm')}).locator('summary').click();
+              await restore(target,path,'incorrect test password');
+              await waitText(target,'#restoreError','[unwrap]');
+              await waitText(target,'#vaultTitle','Создайте мастер-пароль');
+              console.log('PASS bad password rejected without creating database');
+              target.on('dialog',d=>d.accept());
+              await restore(target,path,password);
+              await waitText(target,'#vaultStatus','Копия восстановлена');
+              await login(target);
+              await amount(target);
+              await target.reload();
+              await login(target);
+              await amount(target);
+              assert.deepEqual(errors,[]);
+              console.log('PASS isolated-profile restore and reopen');
+            }finally{
+              if(browser)await browser.close();
+              server.close();
+            }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
