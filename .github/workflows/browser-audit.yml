@@ -36,7 +36,12 @@ jobs:
           const {chromium,webkit,devices}=require('playwright');
           const old=execFileSync('git',['show','5cce2c1a6c753d0a99490c5cee0276c8f6a5e359:index.html']);
           const current=readFileSync('index.html');
-          const isolated=readFileSync('finance-test-0811.html');
+          let isolated=readFileSync('finance-test-0811.html','utf8');
+          const {createHash}=require('node:crypto');
+          isolated=isolated.replace("}catch{if(epoch===attempt)lockVault('База изменилась или недоступна.", "}catch(error){console.error('Synthetic quick-open failure:',error.name,error.message);if(epoch===attempt)lockVault('База изменилась или недоступна.");
+          const script=isolated.match(/<script>([\s\S]+?)<\/script>/)[1];
+          const hash=createHash('sha256').update(script).digest('base64');
+          isolated=isolated.replace(/sha256-[^']+/, 'sha256-'+hash);
           const recovery=readFileSync('finance-restore.html');
           const isolatedRecovery=readFileSync('finance-restore-new.html');
           let content=old;
@@ -91,6 +96,7 @@ jobs:
               const context=await browser.newContext({...devices[process.env.AUDIT_BROWSER==='webkit'?'iPhone 11':'Pixel 7'],acceptDownloads:true});
               const source=await context.newPage();
               const errors=[];
+              source.on('console',message=>{if(message.text().startsWith('Synthetic quick-open failure:'))console.log(message.text());});
               source.on('pageerror',e=>{errors.push(String(e));console.log('Synthetic test runtime error:',e.name,e.message);});
               await source.goto(url);
               await visible(source,'#vaultForm');
