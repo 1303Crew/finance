@@ -1,0 +1,36 @@
+name: Vendor pinned OCR dependencies
+on:
+  push:
+    branches: [audit/ocr-assets]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/finance-ocr" --ignore-scripts --no-save --no-package-lock tesseract.js@6.0.1 tesseract.js-core@6.0.0 @tesseract.js-data/rus@1.0.0 @tesseract.js-data/eng@1.0.0
+          modules="$RUNNER_TEMP/finance-ocr/node_modules"
+          mkdir -p assets/ocr
+          cp "$modules/tesseract.js/dist/"{tesseract.min.js,worker.min.js} assets/ocr/
+          cp "$modules/tesseract.js-core/"tesseract-core{,-simd}-lstm.wasm.js assets/ocr/
+          for binary in "$modules/tesseract.js-core/"tesseract-core{,-simd}-lstm.wasm; do
+            if [ -f "$binary" ]; then cp "$binary" assets/ocr/; fi
+          done
+          for lang in rus eng; do
+            cp "$modules/@tesseract.js-data/$lang/4.0.0_fast/$lang.traineddata.gz" assets/ocr/
+          done
+          cp "$modules/tesseract.js/LICENSE.md" assets/ocr/LICENSE-tesseract-js.md
+          cp "$modules/tesseract.js-core/LICENSE" assets/ocr/LICENSE-tesseract-core
+          sha256sum assets/ocr/* > assets/ocr/SHA256SUMS
+          node -e "console.log('OCR SRI sha384-'+require('node:crypto').createHash('sha384').update(require('node:fs').readFileSync('assets/ocr/tesseract.min.js')).digest('base64'))"
+          git add assets/ocr
+          echo "OCR tree $(git write-tree)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vendor licensed pinned Tesseract OCR assets"
+          echo "OCR subtree $(git rev-parse HEAD:assets/ocr)"
+          git push origin HEAD:refs/heads/audit/ocr-vendored
