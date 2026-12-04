@@ -61,7 +61,7 @@ jobs:
               const url='http://127.0.0.1:'+server.address().port+'/finance/';
               const type={chromium,webkit}[process.env.AUDIT_BROWSER];
               browser=await type.launch();
-              const context=await browser.newContext({...devices[process.env.AUDIT_BROWSER==='webkit'?'iPhone 13':'Pixel 7'],acceptDownloads:true});
+              const context=await browser.newContext({...devices[process.env.AUDIT_BROWSER==='webkit'?'iPhone 11':'Pixel 7'],acceptDownloads:true});
               const source=await context.newPage();
               const errors=[];
               source.on('pageerror',e=>{errors.push(String(e));console.log('Synthetic test runtime error:',e.name,e.message);});
@@ -171,7 +171,7 @@ jobs:
                 assert.ok(layout.gap>=0 && layout.gap<=12 && layout.right<=layout.viewport,JSON.stringify(layout));
               }
               await checkPasswordLayout();
-              await source.getByRole('link',{name:'Открыть отдельную тестовую базу 0.8.15'}).click();
+              await source.getByRole('link',{name:'Открыть отдельную тестовую базу 0.8.16'}).click();
               await waitText(source,'#vaultTitle','Создайте мастер-пароль');
               await checkPasswordLayout();
               const testPassword='  Independent synthetic test 7023!  ';
@@ -206,7 +206,8 @@ jobs:
                 userScaling:document.querySelector('meta[name=viewport]').content
               }));
               assert.ok(viewport.font>=16,'Master password field must be readable at normal scale');
-              assert.doesNotMatch(viewport.userScaling,/maximum-scale|user-scalable/);
+              if(process.env.AUDIT_BROWSER==='webkit')assert.match(viewport.userScaling,/maximum-scale=1/);
+              else assert.doesNotMatch(viewport.userScaling,/maximum-scale|user-scalable/);
               assert.equal(viewport.scale,1);
               assert.equal(await master.getAttribute('type'),'password');
               assert.equal(await master.getAttribute('autocomplete'),'current-password');
@@ -219,6 +220,8 @@ jobs:
               await master.press('Enter');
               await visible(source,'.shell');
               assert.equal(await source.evaluate(()=>visualViewport.scale),1);
+              await source.waitForFunction(()=>!document.querySelector('meta[name=viewport]').content.includes('maximum-scale'));
+              assert.equal(await source.evaluate(()=>scrollY),0);
               const deviceWidth=source.viewportSize().width;
               for(const section of ['budget','capital','credit','goals','exchange']){
                 await source.locator('#nav [data-nav="'+section+'"]').click();
@@ -247,7 +250,7 @@ jobs:
               assert.ok(checkedPath,'Expected verified synthetic backup');
               await source.goto(url+'finance-restore.html');
               await waitText(source,'#vaultTitle','Создайте мастер-пароль');
-              assert.match(await source.title(),/0\.8\.15/);
+              assert.match(await source.title(),/0\.8\.16/);
               await visible(source,'#restoreForm');
               assert.ok(await source.locator('#restorePassword').evaluate(field=>parseFloat(getComputedStyle(field).fontSize)>=16));
               let recoveryPrompts=0;
