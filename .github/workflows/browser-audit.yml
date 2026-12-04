@@ -171,7 +171,7 @@ jobs:
                 assert.ok(layout.gap>=0 && layout.gap<=12 && layout.right<=layout.viewport,JSON.stringify(layout));
               }
               await checkPasswordLayout();
-              await source.getByRole('link',{name:'Открыть отдельную тестовую базу 0.8.14'}).click();
+              await source.getByRole('link',{name:'Открыть отдельную тестовую базу 0.8.15'}).click();
               await waitText(source,'#vaultTitle','Создайте мастер-пароль');
               await checkPasswordLayout();
               const testPassword='  Independent synthetic test 7023!  ';
@@ -199,6 +199,15 @@ jobs:
               await source.reload();
               await waitText(source,'#vaultTitle','Разблокировка');
               const master=source.locator('#vaultPassword');
+              await master.tap();
+              const viewport=await source.evaluate(()=>({
+                scale:visualViewport.scale,
+                font:parseFloat(getComputedStyle(document.activeElement).fontSize),
+                userScaling:document.querySelector('meta[name=viewport]').content
+              }));
+              assert.ok(viewport.font>=16,'Master password field must be readable at normal scale');
+              assert.doesNotMatch(viewport.userScaling,/maximum-scale|user-scalable/);
+              assert.equal(viewport.scale,1);
               assert.equal(await master.getAttribute('type'),'password');
               assert.equal(await master.getAttribute('autocomplete'),'current-password');
               assert.equal(await toggle.isChecked(),false);
@@ -209,6 +218,7 @@ jobs:
               await master.pressSequentially(testPassword);
               await master.press('Enter');
               await visible(source,'.shell');
+              assert.equal(await source.evaluate(()=>visualViewport.scale),1);
               assert.equal(await source.locator('#quickGate').isVisible(),false);
               await source.locator('#vaultLock').click();
               await waitText(source,'#vaultTitle','Разблокировка');
@@ -225,8 +235,9 @@ jobs:
               assert.ok(checkedPath,'Expected verified synthetic backup');
               await source.goto(url+'finance-restore.html');
               await waitText(source,'#vaultTitle','Создайте мастер-пароль');
-              assert.match(await source.title(),/0\.8\.14/);
+              assert.match(await source.title(),/0\.8\.15/);
               await visible(source,'#restoreForm');
+              assert.ok(await source.locator('#restorePassword').evaluate(field=>parseFloat(getComputedStyle(field).fontSize)>=16));
               let recoveryPrompts=0;
               source.on('dialog',async dialog=>{recoveryPrompts++;await dialog.accept();});
               await restore(source,checkedPath,password);
