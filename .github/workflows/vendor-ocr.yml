@@ -21,10 +21,17 @@ jobs:
             if [ -f "$binary" ]; then cp "$binary" assets/ocr/; fi
           done
           for lang in rus eng; do
-            cp "$modules/@tesseract.js-data/$lang/4.0.0_fast/$lang.traineddata.gz" assets/ocr/
+            base="$modules/@tesseract.js-data/$lang"
+            model="$(find "$base" -path "*/4.0.0_best_int/$lang.traineddata.gz" -print -quit)"
+            if [ -z "$model" ]; then model="$(find "$base" -name "$lang.traineddata.gz" -print -quit)"; fi
+            cp "$model" "assets/ocr/$lang.traineddata.gz"
           done
-          cp "$modules/tesseract.js/LICENSE.md" assets/ocr/LICENSE-tesseract-js.md
-          cp "$modules/tesseract.js-core/LICENSE" assets/ocr/LICENSE-tesseract-core
+          for package in tesseract.js tesseract.js-core @tesseract.js-data/rus @tesseract.js-data/eng; do
+            license="$(find "$modules/$package" -maxdepth 1 -iname "license*" -type f -print -quit)"
+            if [ -n "$license" ]; then cp "$license" "assets/ocr/LICENSE-${package##*/}"; fi
+          done
+          test -f assets/ocr/LICENSE-tesseract.js
+          test -f assets/ocr/LICENSE-tesseract.js-core
           sha256sum assets/ocr/* > assets/ocr/SHA256SUMS
           node -e "console.log('OCR SRI sha384-'+require('node:crypto').createHash('sha384').update(require('node:fs').readFileSync('assets/ocr/tesseract.min.js')).digest('base64'))"
           git add assets/ocr
