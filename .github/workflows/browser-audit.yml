@@ -61,7 +61,7 @@ jobs:
               const context=await browser.newContext({acceptDownloads:true});
               const source=await context.newPage();
               const errors=[];
-              source.on('pageerror',e=>errors.push(String(e)));
+              source.on('pageerror',e=>{errors.push(String(e));console.log('Synthetic test runtime error:',e.name,e.message);});
               await source.goto(url);
               await visible(source,'#vaultForm');
               await source.locator('#vaultPassword').fill(password);
@@ -96,7 +96,10 @@ jobs:
               console.log('PASS 0.8.6 master login after reload');
               content=current;
               await source.reload();
-              await login(source);
+              try{await login(source);}catch(e){
+                console.log('Synthetic test startup state',await source.evaluate(()=>({secure:isSecureContext,formPresent:!!document.querySelector('#vaultForm'),formHidden:document.querySelector('#vaultForm')?.hidden,hasGateError:!!document.querySelector('#vaultError')?.textContent})));
+                throw e;
+              }
               await amount(source);
               console.log('PASS upgrade 0.8.6 to current version without data loss');
               let checkedPath;
