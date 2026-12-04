@@ -99,6 +99,27 @@ jobs:
               await login(source);
               await amount(source);
               console.log('PASS upgrade 0.8.6 to current version without data loss');
+              let checkedPath;
+              if(await source.locator('#backupPassword').count()===0){
+                await source.locator('[data-nav="exchange"]').click();
+              }
+              if(await source.locator('#backupPassword').count()){
+                await source.locator('#backupPassword').fill('incorrect test password');
+                await source.locator('[data-password-visibility="backupPassword"]').check();
+                assert.equal(await source.locator('#backupPassword').getAttribute('type'),'text');
+                await source.locator('#backupDownload').click();
+                await waitText(source,'#backupStatus','[unwrap]');
+                assert.equal(await source.locator('#backupPassword').inputValue(),'');
+                assert.equal(await source.locator('#backupPassword').getAttribute('type'),'password');
+                await source.locator('#backupPassword').fill(password);
+                const verified=source.waitForEvent('download');
+                await source.locator('#backupDownload').click();
+                checkedPath=join(mkdtempSync(join(tmpdir(),'crew-verified-')),'verified.crewfin');
+                await (await verified).saveAs(checkedPath);
+                await waitText(source,'#backupStatus','Копия проверена');
+                assert.equal(await source.locator('#backupPassword').inputValue(),'');
+                console.log('PASS verified export rejects wrong password and saves readable backup');
+              }
               const targetType=process.env.AUDIT_BROWSER==='webkit'?chromium:webkit;
               targetBrowser=await targetType.launch();
               const targetContext=await targetBrowser.newContext();
@@ -119,6 +140,18 @@ jobs:
               await target.reload();
               await login(target);
               await amount(target);
+              if(checkedPath){
+                const second=await (await targetBrowser.newContext()).newPage();
+                await second.goto(url);
+                await visible(second,'#vaultForm');
+                await second.locator('details').filter({has:second.locator('#restoreForm')}).locator('summary').click();
+                second.on('dialog',d=>d.accept());
+                await restore(second,checkedPath,password);
+                await waitText(second,'#vaultStatus','Копия восстановлена');
+                await login(second);
+                await amount(second);
+                console.log('PASS verified backup restores in opposite browser engine');
+              }
               assert.deepEqual(errors,[]);
               console.log('PASS cross-engine isolated-profile restore and reopen');
             }finally{
