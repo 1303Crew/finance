@@ -293,7 +293,7 @@ jobs:
               await restore(source,checkedPath,password);
               await waitText(source,'#vaultStatus','Копия восстановлена в новую базу');
               const firstIsolatedUrl=source.url();
-              assert.match(firstIsolatedUrl,/#([a-f0-9]{32})$/);
+              assert.match(firstIsolatedUrl,/copy=([a-f0-9]{32})$/);
               await login(source);
               await source.locator('[data-action="edit-budget"]').click();
               await source.locator('[name="income"]').fill('310000');
