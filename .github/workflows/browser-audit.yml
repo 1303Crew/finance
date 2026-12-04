@@ -61,7 +61,7 @@ jobs:
               const url='http://127.0.0.1:'+server.address().port+'/finance/';
               const type={chromium,webkit}[process.env.AUDIT_BROWSER];
               browser=await type.launch();
-              const context=await browser.newContext({...devices['iPhone 13'],acceptDownloads:true});
+              const context=await browser.newContext({...devices[process.env.AUDIT_BROWSER==='webkit'?'iPhone 13':'Pixel 7'],acceptDownloads:true});
               const source=await context.newPage();
               const errors=[];
               source.on('pageerror',e=>{errors.push(String(e));console.log('Synthetic test runtime error:',e.name,e.message);});
@@ -219,6 +219,16 @@ jobs:
               await master.press('Enter');
               await visible(source,'.shell');
               assert.equal(await source.evaluate(()=>visualViewport.scale),1);
+              for(const section of ['budget','capital','credit','goals','exchange']){
+                await source.locator('#nav [data-nav="'+section+'"]').click();
+                const layout=await source.evaluate(()=>{
+                  const screen=document.querySelector('#screen').getBoundingClientRect();
+                  return {scale:visualViewport.scale,width:innerWidth,documentWidth:document.documentElement.scrollWidth,left:screen.left,right:screen.right};
+                });
+                assert.equal(layout.scale,1,section);
+                assert.ok(layout.documentWidth<=layout.width && layout.left>=0 && layout.right<=layout.width,section+' '+JSON.stringify(layout));
+              }
+              console.log('PASS all main screens fit the mobile viewport after master-password login');
               assert.equal(await source.locator('#quickGate').isVisible(),false);
               await source.locator('#vaultLock').click();
               await waitText(source,'#vaultTitle','Разблокировка');
