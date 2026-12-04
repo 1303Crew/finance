@@ -38,12 +38,13 @@ jobs:
           const current=readFileSync('index.html');
           const isolated=readFileSync('finance-test-0811.html');
           const recovery=readFileSync('finance-restore.html');
+          const isolatedRecovery=readFileSync('finance-restore-new.html');
           let content=old;
           const server=createServer((req,res)=>{
             const pathname=new URL(req.url,'http://127.0.0.1').pathname;
-            if(!['/finance/','/finance/finance-test-0811.html','/finance/finance-restore.html'].includes(pathname)){res.writeHead(404);res.end();return;}
+            if(!['/finance/','/finance/finance-test-0811.html','/finance/finance-restore.html','/finance/finance-restore-new.html'].includes(pathname)){res.writeHead(404);res.end();return;}
             res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
-            const page={'/finance/finance-test-0811.html':isolated,'/finance/finance-restore.html':recovery};
+            const page={'/finance/finance-test-0811.html':isolated,'/finance/finance-restore.html':recovery,'/finance/finance-restore-new.html':isolatedRecovery};
             res.end(page[pathname]??content);
           });
           const password='Synthetic test only 12345!';
@@ -287,6 +288,29 @@ jobs:
               await login(source);
               await newerAmount();
               console.log('PASS older backup restores into a fresh vault and preserves the newer vault');
+              await source.goto(url+'finance-restore-new.html');
+              await waitText(source,'#vaultTitle','Выберите резервную копию');
+              await restore(source,checkedPath,password);
+              await waitText(source,'#vaultStatus','Копия восстановлена в новую базу');
+              const firstIsolatedUrl=source.url();
+              assert.match(firstIsolatedUrl,/#([a-f0-9]{32})$/);
+              await login(source);
+              await source.locator('[data-action="edit-budget"]').click();
+              await source.locator('[name="income"]').fill('310000');
+              await source.locator('form[data-form="budget"] button[type="submit"]').click();
+              await newerAmount();
+              await source.reload();
+              await waitText(source,'#vaultTitle','Разблокировка');
+              await restore(source,checkedPath,password);
+              await waitText(source,'#vaultStatus','Копия восстановлена в новую базу');
+              assert.notEqual(source.url(),firstIsolatedUrl);
+              await source.reload();
+              await login(source);
+              await amount(source);
+              await source.goto(firstIsolatedUrl);
+              await login(source);
+              await newerAmount();
+              console.log('PASS each restore opens its own vault without comparing with the currently open vault');
               await source.goto(url+'finance-test-0811.html');
               await waitText(source,'#vaultTitle','Разблокировка');
               await source.locator('#vaultPassword').fill(testPassword);
