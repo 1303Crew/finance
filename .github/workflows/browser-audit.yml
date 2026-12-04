@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   browser-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
@@ -21,7 +21,7 @@ jobs:
       - name: Install test browser
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps ${{ matrix.browser }}
+          npx playwright install --with-deps chromium webkit
       - name: Run isolated browser lifecycle
         env:
           AUDIT_BROWSER: ${{ matrix.browser }}
@@ -52,7 +52,7 @@ jobs:
           async function amount(page){await page.waitForFunction(()=>document.querySelector('#free')?.textContent.replace(/\s/g,'')==='204000₽');}
           async function restore(page,file,pwd){await page.locator('#restoreFile').setInputFiles(file);await page.locator('#restorePassword').fill(pwd);await page.locator('#restoreSubmit').click();}
           (async()=>{
-            let browser;
+            let browser,targetBrowser;
             try{
               await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
               const url='http://127.0.0.1:'+server.address().port+'/finance/';
@@ -99,7 +99,9 @@ jobs:
               await login(source);
               await amount(source);
               console.log('PASS upgrade 0.8.6 to current version without data loss');
-              const targetContext=await browser.newContext();
+              const targetType=process.env.AUDIT_BROWSER==='webkit'?chromium:webkit;
+              targetBrowser=await targetType.launch();
+              const targetContext=await targetBrowser.newContext();
               const target=await targetContext.newPage();
               target.on('pageerror',e=>errors.push(String(e)));
               await target.goto(url);
@@ -118,8 +120,9 @@ jobs:
               await login(target);
               await amount(target);
               assert.deepEqual(errors,[]);
-              console.log('PASS isolated-profile restore and reopen');
+              console.log('PASS cross-engine isolated-profile restore and reopen');
             }finally{
+              if(targetBrowser)await targetBrowser.close();
               if(browser)await browser.close();
               server.close();
             }
