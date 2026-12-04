@@ -37,11 +37,13 @@ jobs:
           const old=execFileSync('git',['show','5cce2c1a6c753d0a99490c5cee0276c8f6a5e359:index.html']);
           const current=readFileSync('index.html');
           const isolated=readFileSync('finance-test-0811.html');
+          const recovery=readFileSync('finance-restore.html');
           let content=old;
           const server=createServer((req,res)=>{
-            if(!['/finance/','/finance/finance-test-0811.html'].includes(req.url)){res.writeHead(404);res.end();return;}
+            if(!['/finance/','/finance/finance-test-0811.html','/finance/finance-restore.html'].includes(req.url)){res.writeHead(404);res.end();return;}
             res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
-            res.end(req.url.endsWith('/finance-test-0811.html')?isolated:content);
+            const page={'/finance/finance-test-0811.html':isolated,'/finance/finance-restore.html':recovery};
+            res.end(page[req.url]??content);
           });
           const password='Synthetic test only 12345!';
           const pin='835194';
@@ -190,6 +192,21 @@ jobs:
               await login(source);
               await amount(source);
               console.log('PASS mobile password layout, independent master login, original data preserved');
+              assert.ok(checkedPath,'Expected verified synthetic backup');
+              await source.goto(url+'finance-restore.html');
+              await waitText(source,'#vaultTitle','Создайте мастер-пароль');
+              await visible(source,'#restoreForm');
+              source.on('dialog',d=>d.accept());
+              await restore(source,checkedPath,password);
+              await waitText(source,'#vaultStatus','Копия восстановлена');
+              await login(source);
+              await amount(source);
+              await source.goto(url+'finance-test-0811.html');
+              await waitText(source,'#vaultTitle','Разблокировка');
+              await source.locator('#vaultPassword').fill(testPassword);
+              await source.locator('#vaultSubmit').click();
+              await setupPin(source);
+              console.log('PASS isolated recovery beside the existing test database in one browser profile');
               assert.deepEqual(errors,[]);
               console.log('PASS cross-engine isolated-profile restore and reopen');
             }finally{
