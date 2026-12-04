@@ -100,7 +100,7 @@
       /[a-zа-яё]{3}/i.test(line) &&
       !/кассов|чек|приход|покупк|инн|(^|\s)ккт|сайт|операци|https?:|@|[.,]\d{2}\b/i.test(line)
     ) || '';
-    if (lines.some(line => /^(?:кассовый чек\s*[:–-]?\s*)?(?:возврат|refund)\b/iu.test(line))) total = null;
+    if (lines.some(line => /^(?:кассовый чек\s*[:–-]?\s*)?(?:возврат|refund)(?=\s|[:–-]|$)/iu.test(line))) total = null;
     return {merchant:merchant.slice(0, 100), total, date};
   }
 
