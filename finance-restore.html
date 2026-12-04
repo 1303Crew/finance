@@ -1,0 +1,1020 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C37DxlKexSxihGeVQIDhsFlHzAuEvF7VPts7dca+vOM='; style-src 'unsafe-inline'; font-src 'none'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>13.03CREW / FINANCE — ПРОВЕРКА ВОССТАНОВЛЕНИЯ 0.8.11</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#101216;--panel:#1d2128;--line:#343b44;--text:#f2f3f4;--muted:#a6aeb9;--green:#70d6a3;--negative:#d28b77;--steel:#89939f;--radius:15px;--font:Inter,system-ui,sans-serif;--headline:var(--font)} body[data-theme=industrial]{--radius:3px;--bg:#101214;--panel:#1b1e22;--headline:'PT Sans Narrow','Arial Narrow',sans-serif;--font:'PT Sans',system-ui,sans-serif}body[data-theme=monolith]{--radius:8px;--bg:#121416;--panel:#202326;--line:#3a4147;--green:#8bc9aa;--negative:#d9dce0;--headline:'Inter Display',Inter,system-ui,sans-serif}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font);font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 15px}button:hover{border-color:var(--steel)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}button.primary{background:var(--green);color:#101616;border-color:transparent;font-weight:700}button[aria-current=page],button[aria-pressed=true]{color:var(--green);border-color:var(--green)}button:disabled{opacity:.5;cursor:default}input,select{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:8px 10px}label{display:grid;gap:6px;color:var(--muted);font-size:13px}h1,h2,h3,p{margin:0}h1,h2,h3,.metric,.brand{font-family:var(--headline)}h1{font-size:28px;letter-spacing:-.04em}h2{font-size:18px}h3{font-size:15px}small,.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.shell{max-width:1080px;margin:auto;padding:20px 24px 40px}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.brand{font-size:23px;font-weight:800;letter-spacing:-.055em;line-height:1}.brand small{display:block;font:10px var(--font);letter-spacing:.32em;margin-top:8px;color:var(--muted)}.demo{padding:9px 12px;border:1px solid var(--line);color:var(--muted);font-size:12px;border-radius:var(--radius);margin-bottom:20px}.layout{display:grid;grid-template-columns:176px minmax(0,1fr);gap:24px}.nav{display:flex;flex-direction:column;gap:7px}.nav button{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border-color:transparent}.nav button[aria-current=page]{background:var(--panel);border-color:var(--line)}.nav svg,.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.titleline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.stack{display:grid;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.hero{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:12px}.metric{font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;overflow-wrap:anywhere;margin:5px 0}.hero .metric{font-size:clamp(30px,5vw,47px)}.positive{color:var(--green)}.negative{color:var(--negative)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row strong{white-space:nowrap}.bar{height:6px;background:var(--line);border-radius:var(--radius);overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--green)}.strip{display:flex;overflow:hidden;height:8px;background:var(--line);border-radius:var(--radius);margin-top:16px}.strip span{height:100%}.ring{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;position:relative}.ring:before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--panel)}.ring b{position:relative;font-size:19px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons button{flex:1}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:16px}.form-actions button{flex:1}.notice{font-size:13px;color:var(--muted);padding:12px;border-left:2px solid var(--steel);background:var(--bg);border-radius:3px}.error{color:#f3b2a1;font-size:13px;min-height:0}.goal-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.tabset{display:flex;gap:8px;margin-bottom:14px}.tabset button{flex:1;text-align:left}.tabset small{display:block;font-size:10px;letter-spacing:.09em}.settings{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#000a;padding:20px}.settings[hidden]{display:none}.settings .card{max-width:420px;width:100%}.themebutton{text-align:left;display:flex;align-items:center;gap:12px;width:100%}.swatch{width:38px;height:38px;border:1px solid var(--steel);display:grid;place-items:center;color:var(--green);font-weight:bold}.foot{margin-top:20px;color:var(--muted);font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left} @media(max-width:680px){.shell{padding:16px 14px calc(88px + env(safe-area-inset-bottom))}.layout{display:block}.nav{position:fixed;bottom:0;left:0;right:0;z-index:3;flex-direction:row;gap:0;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.nav button{flex:1;min-width:0;flex-direction:column;gap:4px;padding:5px 0;font-size:10px;border:0;border-radius:4px}.nav svg{width:22px;height:22px}.nav button[aria-current=page]{border:0}.header{margin-bottom:12px}.card{padding:14px}.hero{padding:18px;grid-template-columns:minmax(0,1fr) 84px}.ring{width:84px;height:84px}.ring b{font-size:16px}.metric{font-size:23px}.hero .metric{font-size:33px}.titleline{margin-bottom:12px}h1{font-size:25px}.demo{margin-bottom:14px}.tabset button{font-size:13px;padding:8px}.formgrid{gap:9px}.row strong{font-size:14px}} @media(max-width:350px){.grid,.formgrid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ring{display:none}}
+
+/* Compact, theme-aware contextual help. No remote assets. */
+.help-anchor:not(.help-field){display:inline-flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap}.help-btn{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;min-height:24px;padding:0;border:1px solid var(--steel);border-radius:50%;font:600 12px/1 system-ui;color:var(--muted);background:var(--panel)}.help-btn:hover,.help-btn[aria-expanded=true]{color:var(--green);border-color:var(--green)}.help-field{position:relative;min-width:0}.help-field label{padding-top:0}.help-field label::first-line{line-height:24px}.help-field label{padding-right:0;display:block}.help-field label input,.help-field label select{display:block;margin-top:8px}.help-field label{min-height:24px}.help-field .help-btn{position:absolute;top:-3px;right:0}.help-field label{padding-right:30px}.help-field label input,.help-field label select{width:calc(100% + 30px)}.context-help{position:fixed;z-index:10;max-width:min(340px,calc(100vw - 16px));background:var(--panel);color:var(--text);border:1px solid var(--steel);box-shadow:0 6px 24px #0008;border-radius:var(--radius);padding:12px;font-size:13px;line-height:1.55;pointer-events:none}.context-help[hidden],.help-off .help-btn{display:none}.help-off .help-field label{padding-right:0}.help-off .help-field label input,.help-off .help-field label select{width:100%}.help-setting{display:flex;align-items:center;gap:10px;font-size:14px}.help-setting input{width:18px;min-height:18px;height:18px;accent-color:var(--green)}.import-title{margin-bottom:0}.settings .card{max-height:90vh;overflow:auto}@media(pointer:coarse){.help-btn{width:32px;height:32px;min-height:32px}.help-field label{padding-right:38px}.help-field label input,.help-field label select{width:calc(100% + 38px)}}
+.help-btn::before{content:'i'}
+/* Rounded, quiet modal surfaces across all themes. */
+[hidden]{display:none!important}.export-picker{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 70px #0008;width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 40px);padding:22px;overflow:auto}.export-picker::backdrop{background:#08090bc9;backdrop-filter:blur(4px)}.picker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}.picker-heading h2{font-size:21px;letter-spacing:-.03em}.picker-heading p{margin-top:5px}.picker-heading button{display:grid;place-items:center;text-align:center;line-height:1;border-radius:50%;min-width:40px;width:40px;height:40px;min-height:40px;padding:0;font-size:21px;background:var(--bg)}.picker-icon{width:18px;height:18px;display:block;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.picker-heading button .picker-icon{width:16px;height:16px}.picker-year button .picker-icon{width:18px;height:18px}.picker-year{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}.picker-year strong{font-size:22px}.picker-year button{display:grid;place-items:center;text-align:center;line-height:1;border-radius:12px;width:46px;height:46px;min-height:46px;font-size:24px;padding:0;background:var(--bg)}.picker-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.picker-months button{border-radius:11px;background:var(--bg);padding:10px 3px;min-width:0;font-size:13px}.picker-months button[aria-pressed=true],.format-option[aria-pressed=true]{background:color-mix(in srgb,var(--green) 12%,var(--panel));border-color:var(--green)}.format-option{border-radius:13px;display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;text-align:left;gap:10px;padding:14px 16px;background:var(--bg);min-height:76px;font-size:13px}.format-copy{display:grid;gap:4px}.format-copy strong{font-size:15px;letter-spacing:.04em;line-height:1.1}.format-copy small{font-size:12px;line-height:1.35;color:var(--muted)}.format-check{display:grid;place-items:center;color:var(--green);font-size:16px;line-height:1}.picker-field{display:grid;gap:6px}.picker-trigger{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;text-align:left;width:100%;padding:12px 14px;min-height:48px}.settings .card{border-radius:20px;box-shadow:0 18px 70px #0008}.settings{backdrop-filter:blur(4px)}.context-help{border-radius:12px}.quick-gate{text-align:center}.quick-gate .card{border-radius:20px;padding:24px}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:300px;width:100%;margin:auto}.quick-grid button{font-size:24px;min-height:56px;border-radius:12px;background:var(--bg)}.quick-dots{font-size:24px;letter-spacing:8px;color:var(--green);white-space:nowrap}.quick-gate .error{min-height:1.5em}.quick-gate .brand{margin-bottom:12px}@media(max-width:350px){.export-picker{padding:16px}.picker-months button{font-size:12px}.format-option{grid-template-columns:minmax(0,1fr) 14px;gap:8px;padding:12px 14px}.format-copy strong{font-size:14px}}
+
+.proposal-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;border-bottom:1px solid var(--line);padding:10px 0}.proposal-row>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.proposal-row strong{font-variant-numeric:tabular-nums}#proposalFile{max-width:100%;font-size:13px}#proposalFile::file-selector-button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;margin-right:8px}
+
+#smartText{width:100%;resize:vertical;min-height:110px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.smart-operation{display:grid;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}#smartPreview{min-width:0}#smartImportInfo .buttons button{min-width:0}
+[hidden]{display:none!important}.vault-gate{max-width:480px;margin:6vh auto;padding:16px}.vault-gate input:not([type="checkbox"]){width:100%}.vault-gate .help-setting input[type="checkbox"],.help-setting input[data-password-visibility]{flex:0 0 18px;width:18px;min-width:18px;max-width:18px;height:18px;min-height:18px;margin:0}.help-setting:has(input[data-password-visibility]){justify-content:flex-start;gap:8px;align-items:center}.vault-gate .error{min-height:1em}.header{flex-wrap:wrap}.password-visibility{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;justify-self:start;min-height:44px}.password-visibility input[type="checkbox"]{flex:0 0 18px;width:18px;min-width:18px;max-width:18px;height:18px;min-height:18px;margin:0}</style></head><body data-theme="premium"><div class="shell" hidden inert><header class="header"><div class="brand">13.03CREW<small>F I N A N C E</small></div><button id="vaultLock" type="button">Блокировка</button><button id="settingsBtn" aria-label="Настройки">⚙ Настройки</button></header><aside class="demo">ПРОВЕРКА ВОССТАНОВЛЕНИЯ 0.8.11 · Только вымышленные данные. Изменения сохраняются в зашифрованной тестовой базе. Не вводите личные финансовые данные.</aside><div class="layout"><nav class="nav" aria-label="Разделы" id="nav"></nav><main id="screen"></main></div><div class="foot">LOCAL DEMO / 13.03CREW · Без сетевых запросов · Не для реальных финансов</div></div><div id="settings" class="settings" hidden role="dialog" aria-modal="true" aria-label="Настройки"><div class="card stack"><div class="titleline"><h2>Оформление</h2><button id="closeSettings" aria-label="Закрыть настройки">✕</button></div><div id="themes" class="stack"></div><label class="help-setting"><input type="checkbox" id="helpEnabled" checked> Контекстные подсказки</label><small>Подсказки: наведение, фокус или нажатие. Настройки сохраняются в этом браузере.</small><small>Выбранная тема сохраняется. Финансовые показатели не меняются.</small><p id="prefsStatus" class="muted" role="status" hidden></p></div></div><div id="contextHelp" class="context-help" role="tooltip" hidden></div><dialog id="exportPicker" class="export-picker" aria-labelledby="pickerTitle" aria-describedby="pickerSubtitle"><div class="picker-heading"><div><h2 id="pickerTitle"></h2><p id="pickerSubtitle" class="muted"></p></div><button id="pickerClose" type="button" aria-label="Закрыть окно"><svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div><div id="pickerContent" class="stack"></div></dialog><div id="vaultGate" class="vault-gate"><section class="card stack"><div class="brand">13.03CREW<small>F I N A N C E</small></div><p class="eyebrow">Проверка восстановления · Отдельная тестовая база</p><h1 id="vaultTitle">Защищённая демонстрация</h1><p class="notice">Только вымышленные данные. Используй отдельный тестовый пароль, не пароль от банка или почты. Для восстановления используйте зашифрованную копию.</p><p id="vaultStatus" role="status"></p><form id="vaultForm" class="stack" hidden><label id="vaultPasswordRow">Мастер-пароль<input id="vaultPassword" type="password" maxlength="256" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label id="confirmRow" hidden>Повторите мастер-пароль<input id="vaultConfirm" disabled type="password" maxlength="256" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="help-setting password-visibility"><input type="checkbox" data-password-visibility="vaultPassword vaultConfirm"><span>Показать пароль</span></label><button class="primary" id="vaultSubmit" type="submit">Продолжить</button><button type="button" id="masterBack" hidden>Начать ввод заново</button></form><details open><summary>Восстановить зашифрованную копию</summary><form id="restoreForm" class="stack"><label>Файл .crewfin или .crewfin.json<input id="restoreFile" type="file" accept=".crewfin,.json,application/json,application/octet-stream" required></label><label>Мастер-пароль копии (и существующей базы, если она есть)<input id="restorePassword" type="password" maxlength="256" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="help-setting password-visibility"><input type="checkbox" data-password-visibility="restorePassword"><span>Показать пароль</span></label><button type="submit" id="restoreSubmit">Проверить и восстановить</button><p id="restoreError" role="alert" class="error"></p><small>Замена другой, старой или конфликтующей базы запрещена. Перед заменой сохраните внешнюю копию текущей базы.</small></form></details><p id="vaultError" class="error" role="alert"></p><small>Без пароля восстановить эту тестовую базу нельзя. При очистке браузера данные могут исчезнуть.</small></section></div><main id="quickGate" class="vault-gate quick-gate" hidden><section class="card stack"><div class="brand">13.03CREW<small>F I N A N C E</small></div><h1 id="quickTitle"></h1><p id="quickHint" class="muted"></p><div id="quickDots" role="status" class="quick-dots"></div><p id="quickError" role="alert" class="error"></p><div class="quick-grid"><button type="button" data-quick-key="1">1</button><button type="button" data-quick-key="2">2</button><button type="button" data-quick-key="3">3</button><button type="button" data-quick-key="4">4</button><button type="button" data-quick-key="5">5</button><button type="button" data-quick-key="6">6</button><button type="button" data-quick-key="7">7</button><button type="button" data-quick-key="8">8</button><button type="button" data-quick-key="9">9</button><span></span><button type="button" data-quick-key="0">0</button><button type="button" data-quick-key="Backspace" aria-label="Удалить цифру">⌫</button></div><button id="quickFullLock" type="button">Войти с мастер-паролем / полностью заблокировать</button><small>PIN действует до закрытия или перезагрузки страницы. При быстром входе ключ остаётся в памяти; это не полноценная криптографическая блокировка. Только тестовые данные.</small></section></main>
+<script>const modules = Object.create(null);
+modules["core"] = (()=>{
+function checked(n) {
+    if (!Number.isSafeInteger(n))
+        throw new RangeError('Unsafe money amount');
+    return n;
+}
+function nonnegative(n) {
+    if (checked(n) < 0)
+        throw new RangeError('Negative amount');
+    return n;
+}
+function fromBig(n) { return checked(Number(n)); }
+function sum(values) {
+    return fromBig(values.reduce((acc, n) => acc + BigInt(checked(n)), 0n));
+}
+function parseRubles(input) {
+    const m = /^(-?)(\d+)(?:[.,](\d{1,2}))?$/.exec(input.trim());
+    if (!m)
+        throw new RangeError('Invalid ruble amount');
+    const cents = BigInt(m[2]) * 100n + BigInt((m[3] ?? '').padEnd(2, '0'));
+    return fromBig(m[1] ? -cents : cents);
+}
+function budget(income, expenses, credit, reserve) {
+    nonnegative(income);
+    nonnegative(credit);
+    nonnegative(reserve);
+    const consumption = sum(expenses.map(nonnegative));
+    const planned = sum([consumption, credit, reserve]);
+    return { planned, free: sum([income, -planned]), afterCredit: sum([income, -consumption, -reserve]) };
+}
+// Caller supplies a snapshot of the same date, with every expected account/debt slot present.
+// null is missing, never zero; an empty debt list means no active debts.
+function capital(accounts, debts) {
+    const assets = accounts.some(x => x === null) ? null : sum(accounts);
+    const debt = debts.some(x => x === null) ? null : sum(debts.map(nonnegative));
+    return { assets, debt, net: assets === null || debt === null ? null : sum([assets, -debt]) };
+}
+function categoryActual(mode, details, total) {
+    const detailed = sum(details.map(nonnegative));
+    if (mode === 'operations')
+        return { actual: detailed, undetailed: 0 };
+    if (mode !== 'aggregate' || total === undefined)
+        throw new RangeError('Missing category total');
+    nonnegative(total);
+    if (detailed > total)
+        throw new RangeError('Details exceed category total');
+    return { actual: total, undetailed: total - detailed };
+}
+function protectedLimit(liquid, protectedAllocated, protectedTarget, otherObligations) {
+    checked(liquid);
+    nonnegative(protectedAllocated);
+    nonnegative(protectedTarget);
+    nonnegative(otherObligations);
+    const shortage = Math.max(0, protectedTarget - protectedAllocated);
+    const protectedTotal = Math.max(protectedAllocated, protectedTarget);
+    return { shortage, limit: fromBig([BigInt(liquid) - BigInt(protectedTotal) - BigInt(otherObligations), 0n].reduce((a, b) => a > b ? a : b)) };
+}
+function goalMonths(target, allocated, monthly) {
+    nonnegative(target);
+    nonnegative(allocated);
+    checked(monthly);
+    if (target === 0)
+        throw new RangeError('Goal must be positive');
+    if (allocated >= target)
+        return 0;
+    if (monthly <= 0)
+        return null;
+    const remaining = BigInt(target - allocated), m = BigInt(monthly);
+    return fromBig((remaining + m - 1n) / m);
+}
+
+return {sum,parseRubles,budget,capital,categoryActual,protectedLimit,goalMonths};
+})();
+modules["loan"] = (()=>{
+// Approximate monthly model only; no bank-specific interest calendar or fees.
+const { sum, protectedLimit } = modules["core"];
+function nat(n, label) {
+    if (!Number.isSafeInteger(n) || n < 0)
+        throw new RangeError(label);
+    return n;
+}
+function bounded(n) {
+    if (n < 0n || n > BigInt(Number.MAX_SAFE_INTEGER))
+        throw new RangeError('Unsafe loan calculation');
+    return Number(n);
+}
+const DEN = 12000000n; // 100 * 10000 * 12
+function monthlyInterest(principal, annualRateUnits) {
+    nat(principal, 'Invalid principal');
+    nat(annualRateUnits, 'Invalid rate');
+    return bounded((BigInt(principal) * BigInt(annualRateUnits) + DEN / 2n) / DEN);
+}
+function days(y, m) {
+    return m === 2 ? (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31;
+}
+function parseDate(date) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    if (!match)
+        throw new RangeError('Invalid first payment date');
+    const [, ys, ms, ds] = match, y = Number(ys), m = Number(ms), d = Number(ds);
+    if (y < 1 || m < 1 || m > 12 || d < 1 || d > days(y, m))
+        throw new RangeError('Invalid first payment date');
+    return [y, m, d];
+}
+function dateAt(first, due, offset) {
+    if (!first)
+        return null;
+    const [y, m, d] = first;
+    const index = y * 12 + m - 1 + offset, year = Math.floor(index / 12), month = index % 12 + 1;
+    if (year > 9999)
+        throw new RangeError('Date outside supported range');
+    const day = offset === 0 ? d : Math.min(due ?? d, days(year, month));
+    return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+function forecastLoan(input) {
+    const principal = nat(input.principal, 'Invalid principal'), rate = nat(input.annualRateUnits, 'Invalid rate');
+    const regular = nat(input.payment, 'Invalid payment'), recurring = nat(input.monthlyExtra ?? 0, 'Invalid extra');
+    const horizon = input.maxPeriods ?? 600;
+    if (!Number.isInteger(horizon) || horizon < 1 || horizon > 1200)
+        throw new RangeError('Invalid horizon');
+    const first = input.firstPaymentDate === undefined ? null : parseDate(input.firstPaymentDate);
+    if (input.dueDay !== undefined && (!first || !Number.isInteger(input.dueDay) || input.dueDay < 1 || input.dueDay > 31))
+        throw new RangeError('Invalid due day');
+    const extras = new Map();
+    for (const entry of input.extras ?? []) {
+        if (!Number.isInteger(entry.period) || entry.period < 1 || entry.period > horizon)
+            throw new RangeError('Invalid extra period');
+        const amount = nat(entry.amount, 'Invalid extra');
+        extras.set(entry.period, sum([extras.get(entry.period) ?? 0, amount]));
+    }
+    let balance = principal, paid = 0, interestPaid = 0, principalPaid = 0, unpaidInterest = 0;
+    const rows = [];
+    let status = principal === 0 ? 'paid-off' : 'horizon-reached';
+    for (let period = 1; period <= horizon && balance > 0; period++) {
+        const opening = balance, interest = monthlyInterest(opening, rate);
+        // Extra payments at end of period, after interest. They first cover any interest shortfall.
+        const due = BigInt(opening) + BigInt(interest);
+        const regularPayment = bounded(BigInt(regular) < due ? BigInt(regular) : due);
+        const remaining = due - BigInt(regularPayment);
+        const plannedExtra = BigInt(recurring) + BigInt(extras.get(period) ?? 0);
+        const extraPayment = bounded(plannedExtra < remaining ? plannedExtra : remaining);
+        const payment = sum([regularPayment, extraPayment]);
+        const interestThisPaid = Math.min(interest, payment);
+        const principalThisPaid = payment - interestThisPaid;
+        unpaidInterest = interest - interestThisPaid;
+        balance = opening - principalThisPaid;
+        paid = sum([paid, payment]);
+        interestPaid = sum([interestPaid, interestThisPaid]);
+        principalPaid = sum([principalPaid, principalThisPaid]);
+        rows.push({ period, date: dateAt(first, input.dueDay, period - 1), opening, interest, regularPayment, extraPayment, payment, principalPaid: principalThisPaid, closing: balance, unpaidInterest });
+        if (balance === 0) {
+            status = 'paid-off';
+            break;
+        }
+        // Model deliberately does not capitalize arrears or simulate delinquency.
+        // Even a later extra cannot make an earlier unpaid-interest period valid.
+        // If interest is exactly covered, later known extras may still reduce the debt.
+        if (unpaidInterest > 0 || (principalThisPaid === 0 && ![...extras.entries()].some(([p, a]) => p > period && a > 0))) {
+            status = 'payment-insufficient';
+            break;
+        }
+    }
+    return { model: 'approximate-monthly', status, rows, periods: rows.length,
+        payoffPeriods: status === 'paid-off' ? rows.length : null,
+        payoffDate: status === 'paid-off' ? (rows.at(-1)?.date ?? null) : null,
+        remainingPrincipal: balance, unpaidInterest, totalPaid: paid, principalPaid, interestPaid,
+        futureInterest: status === 'paid-off' ? interestPaid : null };
+}
+function compareLoan(input, alternative) {
+    const base = forecastLoan({ ...input, monthlyExtra: 0, extras: [] });
+    const scenario = forecastLoan({ ...input, monthlyExtra: alternative.monthlyExtra ?? 0, extras: alternative.extras ?? [] });
+    const complete = base.status === 'paid-off' && scenario.status === 'paid-off';
+    return { base, scenario, monthsSaved: complete ? base.periods - scenario.periods : null,
+        interestSaved: complete ? base.interestPaid - scenario.interestPaid : null };
+}
+// Advisory limit for an immediate extra payment. Incomplete/invalid snapshots never confirm it.
+// This does not authorize a bank transaction; future monthly extras are hypothetical.
+function checkExtraPayment(input) {
+    const requested = nat(input.requested, 'Invalid requested extra');
+    nat(input.protectedTarget, 'Invalid protected target');
+    if (input.protectedAllocated !== null)
+        nat(input.protectedAllocated, 'Invalid allocated reserve');
+    if (input.otherObligations !== null)
+        nat(input.otherObligations, 'Invalid obligations');
+    if (input.liquid !== null && !Number.isSafeInteger(input.liquid))
+        throw new RangeError('Invalid liquid amount');
+    if (!input.snapshotConfirmed || input.liquid === null || input.protectedAllocated === null || input.otherObligations === null)
+        return { status: 'unknown', limit: null, shortage: null };
+    if (input.protectedAllocated > Math.max(0, input.liquid))
+        return { status: 'unknown', limit: null, shortage: null };
+    const { limit, shortage } = protectedLimit(input.liquid, input.protectedAllocated, input.protectedTarget, input.otherObligations);
+    return { status: requested <= limit ? 'within-model-limit' : 'exceeds-model-limit', limit, shortage };
+}
+
+return {monthlyInterest,forecastLoan,compareLoan,checkExtraPayment};
+})();
+modules["ledger"] = (()=>{
+const { sum } = modules["core"];
+function id(v) { if (typeof v !== 'string' || !v.trim())
+    throw new RangeError('Missing identifier'); return v; }
+function nat(v) { if (!Number.isSafeInteger(v) || v < 0)
+    throw new RangeError('Invalid amount'); return v; }
+function date(v) { if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v) || v.startsWith('0000') || !Number.isFinite(Date.parse(v)) || new Date(v).toISOString().slice(0, 10) !== v)
+    throw new RangeError('Invalid date'); return v; }
+function add(m, k, v) { m.set(k, sum([m.get(k) ?? 0, v])); }
+// All provided records are validated, including earlier purchases for refunds.
+// This is a partial-journal report, never a confirmed account balance.
+function summarizeOperations(operations, period) {
+    if (period !== undefined && !/^\d{4}-(0[1-9]|1[0-2])$/.test(period))
+        throw new RangeError('Invalid month');
+    const byId = new Map(), refunded = new Map();
+    for (const o of operations) {
+        id(o.id);
+        date(o.date);
+        id(o.accountId);
+        nat(o.amount);
+        if (o.amount === 0 || byId.has(o.id))
+            throw new RangeError('Zero or duplicate operation');
+        byId.set(o.id, o);
+    }
+    for (const o of operations) {
+        switch (o.kind) {
+            case 'income': break;
+            case 'expense':
+                id(o.categoryId);
+                break;
+            case 'transfer':
+                if (id(o.toAccountId) === o.accountId)
+                    throw new RangeError('Same account transfer');
+                break;
+            case 'borrowing':
+                id(o.loanId);
+                break;
+            case 'loan-payment':
+                id(o.loanId);
+                if (o.breakdown && sum([nat(o.breakdown.principal), nat(o.breakdown.interest), nat(o.breakdown.fees)]) !== o.amount)
+                    throw new RangeError('Loan breakdown mismatch');
+                break;
+            case 'refund': {
+                const original = byId.get(id(o.expenseId));
+                if (!original || original.kind !== 'expense' || original.date > o.date)
+                    throw new RangeError('Invalid original expense');
+                add(refunded, original.id, o.amount);
+                if (refunded.get(original.id) > original.amount)
+                    throw new RangeError('Excess refund');
+                break;
+            }
+            default: throw new RangeError('Unknown operation type');
+        }
+    }
+    let income = 0, grossExpense = 0, refunds = 0, borrowed = 0, loanPayments = 0, principal = 0, interest = 0, fees = 0, unallocated = 0;
+    const accountDeltas = new Map(), debtDeltas = new Map(), categoryNet = new Map(), unknownLoans = new Set();
+    for (const o of operations) {
+        if (period !== undefined && !o.date.startsWith(period + '-'))
+            continue;
+        const a = o.amount;
+        switch (o.kind) {
+            case 'income':
+                income = sum([income, a]);
+                add(accountDeltas, o.accountId, a);
+                break;
+            case 'expense':
+                grossExpense = sum([grossExpense, a]);
+                add(accountDeltas, o.accountId, -a);
+                add(categoryNet, o.categoryId, a);
+                break;
+            case 'refund': {
+                const original = byId.get(o.expenseId);
+                refunds = sum([refunds, a]);
+                add(accountDeltas, o.accountId, a);
+                add(categoryNet, original.categoryId, -a);
+                break;
+            }
+            case 'transfer':
+                add(accountDeltas, o.accountId, -a);
+                add(accountDeltas, o.toAccountId, a);
+                break;
+            case 'borrowing':
+                borrowed = sum([borrowed, a]);
+                add(accountDeltas, o.accountId, a);
+                add(debtDeltas, o.loanId, a);
+                break;
+            case 'loan-payment':
+                loanPayments = sum([loanPayments, a]);
+                add(accountDeltas, o.accountId, -a);
+                if (o.breakdown) {
+                    principal = sum([principal, o.breakdown.principal]);
+                    interest = sum([interest, o.breakdown.interest]);
+                    fees = sum([fees, o.breakdown.fees]);
+                    add(debtDeltas, o.loanId, -o.breakdown.principal);
+                }
+                else {
+                    unallocated = sum([unallocated, a]);
+                    unknownLoans.add(o.loanId);
+                }
+                break;
+        }
+    }
+    const netExpense = sum([grossExpense, -refunds]);
+    return { coverage: 'recorded-operations-only', income, grossExpense, refunds, netExpense, borrowed, loanPayments, knownPrincipalPaid: principal, knownInterest: interest, knownFees: fees, unallocatedLoanPayments: unallocated,
+        netCashFlow: sum([income, -netExpense, borrowed, -loanPayments]), operatingNet: unallocated ? null : sum([income, -netExpense, -interest, -fees]),
+        accountDeltas: Object.fromEntries(accountDeltas), debtDeltas: Object.fromEntries([...new Set([...debtDeltas.keys(), ...unknownLoans])].map(k => [k, unknownLoans.has(k) ? null : debtDeltas.get(k)])), categoryNet: Object.fromEntries(categoryNet) };
+}
+// Signed net category amounts allow returns from purchases in earlier months.
+function netCategoryActual(mode, grossDetails, refundDetails, aggregate) {
+    const gross = sum(grossDetails.map(nat)), refunds = sum(refundDetails.map(nat));
+    if (mode === 'operations')
+        return { actual: sum([gross, -refunds]), undetailedGross: 0, undetailedRefunds: 0 };
+    if (mode !== 'aggregate' || !aggregate)
+        throw new RangeError('Missing category totals');
+    const g = nat(aggregate.gross), r = nat(aggregate.refunds);
+    if (gross > g || refunds > r)
+        throw new RangeError('Details exceed category totals');
+    return { actual: sum([g, -r]), undetailedGross: g - gross, undetailedRefunds: r - refunds };
+}
+// Snapshot comparison is informational, not an inferred income or expense.
+function compareSnapshots(previous, current) {
+    function collect(rows) { const result = new Map(); for (const row of rows) {
+        id(row.id);
+        if (result.has(row.id) || row.balance !== null && !Number.isSafeInteger(row.balance))
+            throw new RangeError('Invalid snapshot');
+        result.set(row.id, row.balance);
+    } return result; }
+    const a = collect(previous), b = collect(current);
+    const comparable = a.size === b.size && [...a.keys()].every(k => b.has(k)) && [...a.values(), ...b.values()].every(v => v !== null);
+    return { comparable, change: comparable ? sum([sum([...b.values()]), -sum([...a.values()])]) : null, inferredIncome: null, inferredExpense: null };
+}
+
+return {summarizeOperations,netCategoryActual,compareSnapshots};
+})();
+modules["goals"] = (()=>{
+const { sum } = modules["core"];
+function unique(xs) { const m = new Map(); for (const x of xs) {
+    if (typeof x.id !== 'string' || !x.id.trim() || m.has(x.id))
+        throw new RangeError('Invalid or duplicate ID');
+    m.set(x.id, x);
+} return m; }
+function nat(x) { if (!Number.isSafeInteger(x) || x < 0)
+    throw new RangeError('Invalid amount'); return x; }
+function inspectAllocations(accounts, goals, allocations) {
+    const am = unique(accounts), gm = unique(goals), byAccount = new Map(), byGoal = new Map(), pairs = new Map();
+    for (const a of accounts)
+        if (a.balance !== null && !Number.isSafeInteger(a.balance))
+            throw new RangeError('Invalid balance');
+    for (const g of goals)
+        if (nat(g.target) === 0 || typeof g.protected !== 'boolean')
+            throw new RangeError('Invalid goal');
+    for (const a of allocations) {
+        if (!am.has(a.accountId) || !gm.has(a.goalId))
+            throw new RangeError('Unknown allocation reference');
+        nat(a.amount);
+        if (!pairs.has(a.accountId))
+            pairs.set(a.accountId, new Set());
+        const p = pairs.get(a.accountId);
+        if (p.has(a.goalId))
+            throw new RangeError('Duplicate allocation');
+        p.add(a.goalId);
+        byAccount.set(a.accountId, sum([byAccount.get(a.accountId) ?? 0, a.amount]));
+        byGoal.set(a.goalId, sum([byGoal.get(a.goalId) ?? 0, a.amount]));
+    }
+    const accountStatus = accounts.map(a => { const allocated = byAccount.get(a.id) ?? 0; return { id: a.id, allocated, shortage: a.balance === null ? null : Math.max(0, allocated - Math.max(0, a.balance)) }; });
+    const valid = accountStatus.every(a => a.shortage === 0);
+    const progress = goals.map(g => { const allocated = byGoal.get(g.id) ?? 0; return { id: g.id, target: g.target, allocated, remaining: Math.max(0, g.target - allocated), progress: allocated / g.target, protected: g.protected }; });
+    const protectedRequired = valid ? sum(progress.filter(g => g.protected).map(g => Math.max(g.allocated, g.target))) : null;
+    return { valid, accountStatus, progress, protectedRequired, totalAllocated: sum(allocations.map(a => a.amount)) };
+}
+
+return {inspectAllocations};
+})();
+modules["history"] = (()=>{
+const { budget, capital } = modules["core"];
+const { summarizeOperations } = modules["ledger"];
+const { inspectAllocations } = modules["goals"];
+const fail = (s) => { throw new RangeError(s); };
+function obj(x, keys, optional = '') { if (!x || typeof x !== 'object' || Array.isArray(x) || Object.getPrototypeOf(x) !== Object.prototype)
+    fail('Expected plain object'); const required = keys.split(' ').filter(Boolean), allowed = new Set([...required, ...optional.split(' ').filter(Boolean)]); for (const k of Object.keys(x))
+    if (!allowed.has(k))
+        fail('Unknown field: ' + k); for (const k of required)
+    if (!Object.hasOwn(x, k))
+        fail('Missing field: ' + k); }
+function id(x) { if (typeof x !== 'string' || !x.trim() || x.length > 128 || ['__proto__', 'constructor', 'prototype'].includes(x))
+    fail('Invalid ID'); }
+function label(x) { if (typeof x !== 'string' || !x.trim() || x.length > 200)
+    fail('Invalid label'); }
+function bool(x) { if (typeof x !== 'boolean')
+    fail('Invalid boolean'); }
+function money(x, signed = false) { if (typeof x !== 'number' || !Number.isSafeInteger(x) || (!signed && x < 0))
+    fail('Invalid money'); }
+function day(x) { if (typeof x !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x) || x.startsWith('0000') || !Number.isFinite(Date.parse(x)) || new Date(x).toISOString().slice(0, 10) !== x)
+    fail('Invalid calendar date'); }
+function month(x) { if (typeof x !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(x) || x.startsWith('0000'))
+    fail('Invalid month'); }
+function timestamp(x) { if (typeof x !== 'string' || !Number.isFinite(Date.parse(x)) || new Date(x).toISOString() !== x)
+    fail('Invalid UTC timestamp'); }
+function arr(x) { if (!Array.isArray(x) || x.length > 100000)
+    fail('Invalid array'); }
+function unique(xs) { arr(xs); const m = new Map(); for (const x of xs) {
+    id(x.id);
+    if (m.has(x.id))
+        fail('Duplicate identifier');
+    m.set(x.id, x);
+} return m; }
+function lifetime(x) { id(x.id); label(x.label); day(x.openedOn); if (x.closedOn !== null) {
+    day(x.closedOn);
+    if (x.closedOn < x.openedOn)
+        fail('Invalid closing date');
+} }
+function active(x, d) { return x.openedOn <= d && (x.closedOn === null || d < x.closedOn); }
+function ref(m, k) { id(k); if (!m.has(k))
+    fail('Unknown reference: ' + k); return m.get(k); }
+function emptyState() { return { accounts: [], loans: [], categories: [], goals: [], allocations: [], operations: [], snapshots: [], budgets: [] }; }
+function validateState(s) {
+    obj(s, 'accounts loans categories goals allocations operations snapshots budgets');
+    const accounts = unique(s.accounts), loans = unique(s.loans), cats = unique(s.categories), goals = unique(s.goals);
+    unique(s.operations);
+    unique(s.snapshots);
+    arr(s.allocations);
+    arr(s.budgets);
+    for (const a of s.accounts) {
+        obj(a, 'id label openedOn closedOn type');
+        lifetime(a);
+        if (!['cash', 'current', 'savings', 'other'].includes(a.type))
+            fail('Invalid account type');
+    }
+    for (const l of s.loans) {
+        obj(l, 'id label openedOn closedOn annualRate payment paymentDay');
+        lifetime(l);
+        money(l.annualRate);
+        money(l.payment);
+        if (l.annualRate > 10000000 || !Number.isInteger(l.paymentDay) || l.paymentDay < 1 || l.paymentDay > 31)
+            fail('Invalid loan terms');
+    }
+    for (const c of s.categories) {
+        obj(c, 'id label archived');
+        label(c.label);
+        bool(c.archived);
+    }
+    for (const g of s.goals) {
+        obj(g, 'id label target protected archived targetDate');
+        label(g.label);
+        money(g.target);
+        if (g.target === 0)
+            fail('Zero goal');
+        bool(g.protected);
+        bool(g.archived);
+        if (g.targetDate !== null)
+            day(g.targetDate);
+    }
+    for (const o of s.operations) {
+        const extra = { income: '', expense: 'categoryId', refund: 'expenseId', transfer: 'toAccountId', borrowing: 'loanId', 'loan-payment': 'loanId' };
+        if (!Object.hasOwn(extra, o.kind))
+            fail('Unknown operation');
+        obj(o, 'id date accountId amount kind ' + extra[o.kind], o.kind === 'loan-payment' ? 'breakdown' : '');
+        day(o.date);
+        if (!active(ref(accounts, o.accountId), o.date))
+            fail('Inactive account');
+        if (o.kind === 'expense')
+            ref(cats, o.categoryId);
+        if (o.kind === 'transfer' && !active(ref(accounts, o.toAccountId), o.date))
+            fail('Inactive recipient');
+        if (o.kind === 'borrowing' || o.kind === 'loan-payment') {
+            if (!active(ref(loans, o.loanId), o.date))
+                fail('Inactive loan');
+        }
+        if (o.kind === 'loan-payment' && Object.hasOwn(o, 'breakdown'))
+            obj(o.breakdown, 'principal interest fees');
+    }
+    summarizeOperations(s.operations);
+    const byDate = new Map();
+    for (const sn of s.snapshots) {
+        obj(sn, 'id date status replaces accounts debts');
+        day(sn.date);
+        if (!['draft', 'confirmed'].includes(sn.status))
+            fail('Invalid snapshot status');
+        const prior = byDate.get(sn.date);
+        if (sn.replaces !== (prior?.id ?? null))
+            fail('Snapshot correction must replace latest same-date entry');
+        if (prior?.status === 'confirmed' && sn.status !== 'confirmed')
+            fail('Cannot replace confirmed snapshot with draft');
+        for (const [rows, registry, debt] of [[sn.accounts, accounts, false], [sn.debts, loans, true]]) {
+            const rm = unique(rows);
+            for (const row of rows) {
+                obj(row, 'id balance');
+                if (!active(ref(registry, row.id), sn.date))
+                    fail('Snapshot outside lifetime');
+                if (row.balance !== null)
+                    money(row.balance, !debt);
+            }
+            if (sn.status === 'confirmed') {
+                for (const entity of registry.values())
+                    if (active(entity, sn.date) && (!rm.has(entity.id) || rm.get(entity.id).balance === null))
+                        fail('Incomplete confirmed snapshot');
+            }
+        }
+        byDate.set(sn.date, sn);
+    }
+    const latest = [...byDate.values()].filter(x => x.status === 'confirmed').sort((a, b) => b.date.localeCompare(a.date))[0];
+    const pairs = new Set();
+    for (const a of s.allocations) {
+        obj(a, 'accountId goalId amount');
+        money(a.amount);
+        if (a.amount === 0 || ref(accounts, a.accountId).closedOn !== null || ref(goals, a.goalId).archived)
+            fail('Invalid allocation');
+        const k = JSON.stringify([a.accountId, a.goalId]);
+        if (pairs.has(k))
+            fail('Duplicate allocation');
+        pairs.add(k);
+    }
+    // A later snapshot may reveal a shortfall; retain that fact instead of rejecting an inventory.
+    if (s.allocations.length)
+        inspectAllocations(s.accounts.filter(a => a.closedOn === null).map(a => ({ id: a.id, balance: latest?.accounts.find(r => r.id === a.id)?.balance ?? null })), s.goals.filter(g => !g.archived), s.allocations);
+    const months = new Set();
+    for (const b of s.budgets) {
+        obj(b, 'month income expenses credit reserve');
+        month(b.month);
+        if (months.has(b.month))
+            fail('Duplicate month');
+        months.add(b.month);
+        arr(b.expenses);
+        const used = new Set();
+        for (const e of b.expenses) {
+            obj(e, 'categoryId amount');
+            ref(cats, e.categoryId);
+            if (used.has(e.categoryId))
+                fail('Duplicate budget category');
+            used.add(e.categoryId);
+        }
+        budget(b.income, b.expenses.map(x => x.amount), b.credit, b.reserve);
+    }
+}
+function latestCapital(s) { validateState(s); const last = new Map(s.snapshots.map(x => [x.date, x])); const sn = [...last.values()].filter(x => x.status === 'confirmed').sort((a, b) => b.date.localeCompare(a.date))[0]; return sn ? { date: sn.date, ...capital(sn.accounts.map(a => a.balance), sn.debts.map(a => a.balance)) } : null; }
+function allocationStatus(s) { validateState(s); const last = new Map(s.snapshots.map(x => [x.date, x])); const sn = [...last.values()].filter(x => x.status === 'confirmed').sort((a, b) => b.date.localeCompare(a.date))[0]; return inspectAllocations(s.accounts.filter(a => a.closedOn === null).map(a => ({ id: a.id, balance: sn?.accounts.find(r => r.id === a.id)?.balance ?? null })), s.goals.filter(g => !g.archived), s.allocations); }
+function same(a, b) { if (a === b)
+    return true; if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b))
+    return false; const ak = Object.keys(a), bk = Object.keys(b); return ak.length === bk.length && ak.every(k => Object.hasOwn(b, k) && same(a[k], b[k])); }
+function retain(old, next) { for (const k of ['accounts', 'loans', 'categories', 'goals']) {
+    const ids = new Set(next[k].map(x => x.id));
+    if (old[k].some(x => !ids.has(x.id)))
+        fail('Archive rather than delete references');
+} if (old.snapshots.some((x, i) => !same(x, next.snapshots[i])))
+    fail('Inventory history is append-only'); if (!same(old.allocations, next.allocations) && next.allocations.length && !allocationStatus(next).valid)
+    fail('Allocation exceeds confirmed funds or missing balance'); }
+function validateHistory(h) { obj(h, 'schemaVersion databaseId revisions'); if (h.schemaVersion !== 1)
+    fail('Unsupported schema'); id(h.databaseId); unique(h.revisions); if (!h.revisions.length)
+    fail('Empty history'); for (let i = 0; i < h.revisions.length; i++) {
+    const r = h.revisions[i];
+    obj(r, 'id parent recordedAt action restoredFrom state');
+    timestamp(r.recordedAt);
+    if (r.parent !== (i ? h.revisions[i - 1].id : null))
+        fail('Broken revision chain');
+    if (i === 0 ? r.action !== 'create' : !['edit', 'restore'].includes(r.action))
+        fail('Invalid revision action');
+    validateState(r.state);
+    if (r.action === 'restore') {
+        const source = h.revisions.slice(0, i).find(x => x.id === r.restoredFrom);
+        if (!source || !same(source.state, r.state))
+            fail('Invalid restore source');
+    }
+    else {
+        if (r.restoredFrom !== null)
+            fail('Unexpected restore source');
+        if (i)
+            retain(h.revisions[i - 1].state, r.state);
+        else if (r.state.allocations.length && !allocationStatus(r.state).valid)
+            fail('Initial allocation exceeds confirmed funds or missing balance');
+    }
+} }
+function createHistory(databaseId, revisionId, recordedAt, state = emptyState()) { const h = { schemaVersion: 1, databaseId, revisions: [{ id: revisionId, parent: null, recordedAt, action: 'create', restoredFrom: null, state: structuredClone(state) }] }; validateHistory(h); return h; }
+function head(h) { return h.revisions[h.revisions.length - 1]; }
+function commit(h, expected, id, recordedAt, state) { validateHistory(h); if (head(h).id !== expected)
+    fail('Stale revision'); const next = structuredClone(h); next.revisions.push({ id, parent: expected, recordedAt, action: 'edit', restoredFrom: null, state: structuredClone(state) }); validateHistory(next); return next; }
+function restore(h, expected, source, id, recordedAt) { validateHistory(h); if (head(h).id !== expected)
+    fail('Stale revision'); const r = h.revisions.find(x => x.id === source); if (!r)
+    fail('Unknown restore revision'); const next = structuredClone(h); next.revisions.push({ id, parent: expected, recordedAt, action: 'restore', restoredFrom: source, state: structuredClone(r.state) }); validateHistory(next); return next; }
+function compareHistories(local, incoming) { validateHistory(local); validateHistory(incoming); if (local.databaseId !== incoming.databaseId)
+    return 'different-database'; const n = Math.min(local.revisions.length, incoming.revisions.length); for (let i = 0; i < n; i++)
+    if (!same(local.revisions[i], incoming.revisions[i]))
+        return 'conflict'; return local.revisions.length === incoming.revisions.length ? 'same' : local.revisions.length < incoming.revisions.length ? 'descendant' : 'ancestor'; }
+// In-memory only; models atomic compare-and-swap. No browser storage or encryption yet.
+class MemoryRepository {
+    #h;
+    constructor(h) { validateHistory(h); this.#h = structuredClone(h); }
+    read() { return structuredClone(this.#h); }
+    save(expected, next) { if (head(this.#h).id !== expected)
+        fail('Stale revision'); if (compareHistories(this.#h, next) !== 'descendant')
+        fail('Only verified descendants accepted'); this.#h = structuredClone(next); }
+}
+
+return {emptyState,validateState,latestCapital,allocationStatus,validateHistory,createHistory,head,commit,restore,compareHistories,MemoryRepository};
+})();
+modules["credit-scope"] = (()=>{
+const { sum } = modules["core"];
+const { forecastLoan, compareLoan } = modules["loan"];
+const DEN = 12000000n;
+function nat(v) { if (!Number.isSafeInteger(v) || v < 0)
+    throw new RangeError('Invalid offer value'); return v; }
+function safe(v) { const n = Number(v); if (!Number.isSafeInteger(n))
+    throw new RangeError('Unsafe amount'); return n; }
+// Fixed-rate annuity, equal monthly periods. Exact rational calculation rounded to kopeck.
+function annuityPayment(principal, annualRateUnits, months) {
+    nat(principal);
+    nat(annualRateUnits);
+    if (principal === 0 || !Number.isInteger(months) || months < 1 || months > 600 || annualRateUnits > 10000000)
+        throw new RangeError('Invalid offer terms');
+    const p = BigInt(principal), r = BigInt(annualRateUnits), n = BigInt(months);
+    if (r === 0n)
+        return safe((p + n / 2n) / n);
+    const pow = (DEN + r) ** n, base = DEN ** n, den = DEN * (pow - base);
+    return safe((p * r * pow + den / 2n) / den);
+}
+// Effective annualized cash-flow estimate, not statutory Russian PSK.
+function effectiveRate(netReceived, monthly, months) {
+    if (netReceived <= 0 || monthly <= 0 || BigInt(monthly) * BigInt(months) < BigInt(netReceived))
+        return null;
+    if (BigInt(monthly) * BigInt(months) === BigInt(netReceived))
+        return 0;
+    const pv = (r) => monthly * (-Math.expm1(-months * Math.log1p(r))) / r;
+    let lo = 0, hi = monthly / netReceived;
+    for (let i = 0; i < 100; i++) {
+        const m = (lo + hi) / 2;
+        if (pv(m) > netReceived)
+            lo = m;
+        else
+            hi = m;
+    }
+    const annual = Math.expm1(12 * Math.log1p((lo + hi) / 2)) * 100;
+    return Number.isFinite(annual) ? annual : null;
+}
+function analyzeOffer(offer, freeMonthly) {
+    const calculatedPayment = annuityPayment(offer.principal, offer.annualRateUnits, offer.months), payment = nat(offer.advertisedPayment ?? calculatedPayment), upfront = nat(offer.upfrontFees ?? 0), monthlyFee = nat(offer.monthlyFees ?? 0);
+    if (payment === 0)
+        throw new RangeError('Zero payment');
+    if (freeMonthly !== undefined && !Number.isSafeInteger(freeMonthly))
+        throw new RangeError('Invalid free budget');
+    const monthlyOutflow = sum([payment, monthlyFee]);
+    const total = safe(BigInt(monthlyOutflow) * BigInt(offer.months) + BigInt(upfront));
+    const theoreticalTotal = safe(BigInt(calculatedPayment) * BigInt(offer.months));
+    const paymentTotal = safe(BigInt(payment) * BigInt(offer.months));
+    const forecast = forecastLoan({ principal: offer.principal, annualRateUnits: offer.annualRateUnits, payment, maxPeriods: offer.months });
+    return { model: 'equal-months-estimate', calculatedPayment, payment, monthlyOutflow, total, overpayment: sum([total, -offer.principal]), overpaymentPercent: (total - offer.principal) / offer.principal * 100,
+        paymentDifference: payment - calculatedPayment, paymentDifferenceTotal: sum([paymentTotal, -theoreticalTotal]), effectiveAnnualPercent: effectiveRate(offer.principal - upfront, monthlyOutflow, offer.months), statutoryPsk: null,
+        freeAfterOffer: freeMonthly === undefined ? null : sum([freeMonthly, -monthlyOutflow]), upfrontFees: upfront, remainingPrincipalInModel: forecast.remainingPrincipal, modelPayoffPeriods: forecast.payoffPeriods,
+        warnings: [...(paymentTotal < offer.principal ? ['payments-below-principal'] : []), ...(forecast.status === 'payment-insufficient' ? ['payment-insufficient'] : []), ...(forecast.remainingPrincipal > 0 ? ['model-balance-remains'] : []), ...(forecast.payoffPeriods !== null && forecast.payoffPeriods < offer.months ? ['model-pays-off-earlier'] : []), ...(Math.abs(payment - calculatedPayment) > 1 ? ['payment-differs-from-model'] : []), ...(upfront >= offer.principal ? ['nonpositive-net-proceeds'] : [])] };
+}
+function compareOffers(a, b, freeMonthly) { const first = analyzeOffer(a, freeMonthly), second = analyzeOffer(b, freeMonthly); return { first, second, samePrincipal: a.principal === b.principal, totalDifference: sum([second.total, -first.total]), overpaymentDifference: sum([second.overpayment, -first.overpayment]), monthlyDifference: sum([second.monthlyOutflow, -first.monthlyOutflow]) }; }
+function offerEarlyRepayment(offer, monthlyExtra) { const result = analyzeOffer(offer); return compareLoan({ principal: offer.principal, annualRateUnits: offer.annualRateUnits, payment: result.payment }, { monthlyExtra: nat(monthlyExtra) }); }
+
+return {annuityPayment,analyzeOffer,compareOffers,offerEarlyRepayment};
+})();
+// Local, keyboard-accessible dialog for export options; no browser dropdowns.
+const pickerMonths=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const pickerIconLeft='<svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6L8 12L14 18"/></svg>';
+const pickerIconRight='<svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L16 12L10 18"/></svg>';
+let pickerYear=2026,pickerType='',pickerReturn=null;
+function pickerLabel(v){const [y,m]=v.split('-');return `${pickerMonths[Number(m)-1]} ${y}`;}
+function refreshPickerButtons(){const m=document.getElementById('reportMonth'),f=document.getElementById('reportFormat');if(m&&document.getElementById('reportMonthBtn'))document.getElementById('reportMonthBtn').querySelector('.picker-value').textContent=pickerLabel(m.value);if(f&&document.getElementById('reportFormatBtn'))document.getElementById('reportFormatBtn').querySelector('.picker-value').textContent=f.value.toUpperCase();}
+function closePicker(){const d=document.getElementById('exportPicker');if(d?.open)d.close();pickerType='';pickerReturn=null;}
+function paintPicker(){const d=document.getElementById('exportPicker'),content=document.getElementById('pickerContent');if(pickerType==='month'){const current=document.getElementById('reportMonth').value;content.innerHTML=`<div class="picker-year"><button type="button" data-year="-1" aria-label="Предыдущий год" ${pickerYear<=1900?'disabled':''}>${pickerIconLeft}</button><strong>${pickerYear}</strong><button type="button" data-year="1" aria-label="Следующий год" ${pickerYear>=2100?'disabled':''}>${pickerIconRight}</button></div><div class="picker-months">${pickerMonths.map((m,i)=>{const v=pickerYear+'-'+String(i+1).padStart(2,'0');return `<button type="button" data-month-choice="${v}" aria-pressed="${v===current}">${m}</button>`}).join('')}</div>`;}else{const current=document.getElementById('reportFormat').value;content.innerHTML=[['json','Структурированные данные для анализа'],['csv','Таблица для Excel и других редакторов']].map(([v,t])=>`<button class="format-option" type="button" data-format-choice="${v}" aria-pressed="${v===current}"><span class="format-copy"><strong>${v.toUpperCase()}</strong><small>${t}</small></span><span class="format-check" aria-hidden="true">${v===current?'✓':''}</span></button>`).join('');}}
+function openPicker(type,trigger){const d=document.getElementById('exportPicker');if(d.open)return;pickerType=type;pickerReturn=trigger;pickerYear=Number(document.getElementById('reportMonth').value.slice(0,4));document.getElementById('pickerTitle').textContent=type==='month'?'Период отчёта':'Формат файла';document.getElementById('pickerSubtitle').textContent=type==='month'?'Выберите месяц для экспорта':'Выберите удобный формат экспорта';paintPicker();d.showModal();document.getElementById('pickerClose').focus();}
+function choosePicker(v){const control=document.getElementById(pickerType==='month'?'reportMonth':'reportFormat');if(!control)return;control.value=v;control.dispatchEvent(new Event('change',{bubbles:true}));refreshPickerButtons();const previous=pickerReturn;closePicker();if(previous?.isConnected)previous.focus();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='reportMonthBtn')openPicker('month',b);else if(b.id==='reportFormatBtn')openPicker('format',b);else if(b.id==='pickerClose'){const previous=pickerReturn;closePicker();previous?.focus();}else if(b.dataset.year&&pickerType==='month'){pickerYear=Math.max(1900,Math.min(2100,pickerYear+Number(b.dataset.year)));paintPicker();document.querySelector(`[data-year="${b.dataset.year}"]:not(:disabled)`)?.focus();}else if(b.dataset.monthChoice&&pickerType==='month')choosePicker(b.dataset.monthChoice);else if(b.dataset.formatChoice&&pickerType==='format')choosePicker(b.dataset.formatChoice);});
+document.getElementById('exportPicker').addEventListener('cancel',e=>{e.preventDefault();const previous=pickerReturn;closePicker();previous?.focus();});
+document.getElementById('exportPicker').addEventListener('click',e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){const previous=pickerReturn;closePicker();previous?.focus();}}});
+
+// Pure helpers: encrypted envelope serialization, version comparison, minimal reports.
+const exchange = (()=>{
+ const maxFile=8*1024*1024, enc=new TextEncoder();
+ const keys='version iterations salt wrapIV wrapped token iv data'.split(' '), binary=['salt','wrapIV','wrapped','iv','data'];
+ function pack(r){const out={};for(const k of keys)out[k]=binary.includes(k)?b64(r[k]):r[k];return JSON.stringify({format:'crewfin-encrypted',formatVersion:1,record:out});}
+ function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s);}
+ function exact(x,ks){return x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));}
+ function unpack(text){if(typeof text!=='string'||text.length>maxFile||enc.encode(text).length>maxFile)throw Error('Файл слишком большой');const o=JSON.parse(text);if(!exact(o,['format','formatVersion','record'])||o.format!=='crewfin-encrypted'||o.formatVersion!==1||!exact(o.record,keys))throw Error('Неподдерживаемый формат копии');const r={};for(const k of keys){let v=o.record[k];if(binary.includes(k)){if(typeof v!=='string'||v.length%4!==0||/[^A-Za-z0-9+/=]/.test(v)||! /^[A-Za-z0-9+/]*={0,2}$/.test(v))throw Error('Повреждённая копия');const s=atob(v);v=Uint8Array.from(s,c=>c.charCodeAt(0));}r[k]=v;}return r;}
+ // Preview UI still assumes the demo account/loan/category setup. Reject unsupported shapes.
+ function compatible(h,seed){modules.history.validateHistory(h);const s=modules.history.head(h).state;const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x.id===b[i].id);if(!eq(s.accounts,seed.accounts)||!eq(s.loans,seed.loans)||!eq(s.categories,seed.categories)||s.budgets.length!==1||s.budgets[0].month!==seed.budgets[0].month||s.budgets[0].expenses.length!==seed.budgets[0].expenses.length||!s.budgets[0].expenses.every((x,i)=>x.categoryId===seed.budgets[0].expenses[i].categoryId)||!s.snapshots.length||s.snapshots.at(-1).status!=='confirmed'||!eq(s.snapshots.at(-1).accounts,seed.accounts)||!eq(s.snapshots.at(-1).debts,seed.loans))throw Error('Копия несовместима с демонстрационным интерфейсом');}
+ function canRestore(local,incoming){if(!local)return 'empty';const result=modules.history.compareHistories(local,incoming);if(result!=='descendant')throw Error({same:'Эта версия уже установлена',ancestor:'Копия старее текущей базы',conflict:'Конфликт версий: автоматическое объединение запрещено','different-database':'Копия другой базы: замена запрещена'}[result]);return result;}
+ function report(h,month,sections){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!Array.isArray(sections)||!sections.length||sections.some(x=>!['budget','capital','credit','goals'].includes(x)))throw Error('Выберите период и данные');const s=modules.history.head(h).state, rows=[];const add=(section,item,value,unit,date)=>rows.push({section,item,value,unit,date});const b=s.budgets.find(b=>b.month===month);if(sections.includes('budget')&&b){add('budget','planned_income',b.income,'kopecks',month);b.expenses.forEach((x,i)=>add('budget','planned_'+(x.categoryId==='housing'?'housing':x.categoryId==='daily'?'daily':'category_'+(i+1)),x.amount,'kopecks',month));add('budget','planned_credit',b.credit,'kopecks',month);add('budget','planned_reserve',b.reserve,'kopecks',month);add('budget','planned_free',modules.core.budget(b.income,b.expenses.map(x=>x.amount),b.credit,b.reserve).free,'kopecks',month);}
+ const snap=[...new Map(s.snapshots.filter(x=>x.date.slice(0,7)===month).map(x=>[x.date,x])).values()].filter(x=>x.status==='confirmed').sort((a,b)=>b.date.localeCompare(a.date))[0];if(sections.includes('capital')&&snap)snap.accounts.forEach((x,i)=>add('capital','account_'+(i+1),x.balance,'kopecks',snap.date));if(sections.includes('credit')&&snap)snap.debts.forEach((x,i)=>{const l=s.loans.find(y=>y.id===x.id);add('credit','loan_'+(i+1)+'_balance',x.balance,'kopecks',snap.date);add('credit','loan_'+(i+1)+'_payment',l.payment,'kopecks',snap.date);add('credit','loan_'+(i+1)+'_rate',l.annualRate,'0.0001_percentage_point',snap.date);});if(sections.includes('goals'))s.goals.filter(x=>!x.archived).forEach((g,i)=>{add('goals','goal_'+(i+1)+'_target',g.target,'kopecks','current');add('goals','goal_'+(i+1)+'_allocated',s.allocations.filter(a=>a.goalId===g.id).reduce((a,b)=>a+b.amount,0),'kopecks','current');add('goals','goal_'+(i+1)+'_protected',g.protected?1:0,'boolean','current');});return {format:'crewfin-analysis',version:1,month,notes:'TEST DATA. Amounts in kopecks. Budget is plan only; goals are current, not historical. Credit terms current. No detailed transactions. No account or goal names.',rows};}
+ function csv(o){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '\ufeff'+[['section','item','value','unit','date'],['metadata','period',o.month,'month',o.month],['metadata','notes',o.notes,'text',o.month],...o.rows.map(r=>[r.section,r.item,r.value,r.unit,r.date])].map(r=>r.map(q).join(',')).join('\r\n');}
+ return {pack,unpack,canRestore,compatible,report,csv,maxFile};
+})();
+
+function downloadExchange(text,name,mime){const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function renderExchange(){return `<div class="titleline"><h1>Обмен данными</h1></div><div class="stack"><div class="card stack"><h2>Резервная копия</h2><p class="muted">Зашифрованный перенос базы</p>${typeof vault!=='undefined'?'<label>Мастер-пароль<input id="backupPassword" type="password" maxlength="256" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="help-setting password-visibility"><input type="checkbox" data-password-visibility="backupPassword"><span>Показать пароль</span></label><small>Перед скачиванием приложение проверит, что копия открывается этим паролем.</small><button type="button" id="backupDownload">Проверить и скачать копию</button><p id="backupStatus" role="status" class="muted"></p><button type="button" id="backupRestore">Восстановить / перенести копию</button><small>Восстановление на экране входа; более старые и конфликтующие версии отклоняются.</small>':'<small>Только в защищённой экспериментальной сборке. PIN-демо не хранит базу.</small>'}</div><div class="card stack"><h2>Отчёт для ChatGPT</h2><p class="notice">Файл НЕ зашифрован. Только вымышленные данные. Проверьте содержимое перед передачей. Никаких названий счетов и целей.</p><div class="picker-field"><span class="muted">Месяц</span><input type="month" id="reportMonth" value="2026-12" hidden><button type="button" id="reportMonthBtn" class="picker-trigger" aria-haspopup="dialog" aria-label="Выбрать месяц отчёта"><span class="picker-value">Декабрь 2026</span><span aria-hidden="true">▾</span></button></div><small>Цели и условия кредита — текущие. Остатки — последняя подтверждённая запись в выбранном месяце. Бюджет — план, не факт.</small><div>${[['budget','План бюджета'],['capital','Остатки'],['credit','Кредит'],['goals','Цели']].map(([k,n])=>`<label class="help-setting"><input type="checkbox" data-report-section="${k}" checked>${n}</label>`).join('')}</div><div class="picker-field"><span class="muted">Формат файла</span><select id="reportFormat" hidden><option value="json">JSON</option><option value="csv">CSV</option></select><button type="button" id="reportFormatBtn" class="picker-trigger" aria-haspopup="dialog" aria-label="Выбрать формат файла"><span class="picker-value">JSON</span><span aria-hidden="true">▾</span></button></div><button type="button" id="reportPreview">Предпросмотр отчёта</button><pre id="reportBody" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto" hidden></pre><button type="button" id="reportDownload" hidden>Скачать показанный отчёт</button><p id="exchangeStatus" role="status" class="muted"></p></div>${proposalCard()}<div class="card"><h2>Smart Import</h2><small>В разделе «Бюджет» доступна проверка текста операций. Распознавание фото пока не подключено.</small></div><div class="card">${row('Ревизий в базе',history.revisions.length)}<button data-action="reset">${typeof vault!=='undefined'?'Заблокировать приложение':'Сбросить демонстрацию'}</button></div></div>`;}
+let reportPrepared=null;
+function resetReport(){reportPrepared=null;const p=$('reportBody'),b=$('reportDownload');if(p){p.textContent='';p.hidden=true;}if(b)b.hidden=true;}
+document.addEventListener('change',e=>{if(e.target.matches('#reportMonth,#reportFormat,[data-report-section]'))resetReport();});
+document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target)return;const id=target.id;if(!['reportPreview','reportDownload','backupDownload','backupRestore'].includes(id))return;try{if(id==='reportPreview'){resetReport();const fmt=$('reportFormat').value,month=$('reportMonth').value,o=exchange.report(history,month,[...document.querySelectorAll('[data-report-section]:checked')].map(x=>x.dataset.reportSection));if(!o.rows.length)throw Error('Нет данных для выбранного периода и состава.');const text=fmt==='csv'?exchange.csv(o):JSON.stringify(o,null,2);reportPrepared={text,fmt,month,revision:head(history).id};$('reportBody').textContent=text;$('reportBody').hidden=false;$('reportDownload').hidden=false;$('exchangeStatus').textContent='Проверьте содержимое файла.';}else if(id==='reportDownload'){if(!reportPrepared||head(history).id!==reportPrepared.revision)throw Error('Создайте новый предпросмотр.');const {text,fmt,month}=reportPrepared;downloadExchange(text,'crewfin-analysis-'+month+'.'+fmt,fmt==='csv'?'text/csv;charset=utf-8':'application/json');}else if(id==='backupDownload'){if(!unlocked||busy)throw Error('Хранилище недоступно');void exportBackup();}else{lockVault('Для восстановления выберите зашифрованную копию на экране входа.');}}catch(err){if($('exchangeStatus'))$('exchangeStatus').textContent=String(err.message||err);}});
+
+// Restricted JSON data only. No executable content or arbitrary paths.
+const proposals=(()=>{
+ const maxFile=65536, maxAmount=100000000000; // 1 billion RUB in kopecks
+ const exact=(o,ks)=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).length===ks.length&&ks.every(k=>Object.hasOwn(o,k));
+ const bad=()=>{throw Error('Некорректная структура JSON');};
+ function parse(text){
+  if(typeof text!=='string'||text.length>maxFile||new TextEncoder().encode(text).length>maxFile)throw Error('Файл больше 64 КБ');
+  // Scan grammar and decoded property names before JSON.parse, including escaped duplicates.
+  let i=0; const ws=()=>{while(i<text.length&&/[\x20\t\r\n]/.test(text[i]))i++;};
+  const string=()=>{const m=/"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/y;m.lastIndex=i;const r=m.exec(text);if(!r)bad();i=m.lastIndex;return JSON.parse(r[0]);};
+  function value(depth){if(depth>8)bad();ws();const c=text[i];if(c==='"'){string();return;}if(c==='{'||c==='['){i++;ws();const end=c==='{'?'}':']',seen=new Set();if(text[i]===end){i++;return;}while(true){ws();if(c==='{'){const k=string();if(seen.has(k)||['__proto__','prototype','constructor'].includes(k))bad();seen.add(k);ws();if(text[i++]!==':')bad();}value(depth+1);ws();if(text[i]===end){i++;return;}if(text[i++]!==',')bad();}}const m=/(?:-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null)/y;m.lastIndex=i;if(!m.exec(text))bad();i=m.lastIndex;}
+  value(0);ws();if(i!==text.length)bad();return JSON.parse(text);
+ }
+ function fields(b){return [['income','Доход',b.income],...b.expenses.map(x=>['expense:'+x.categoryId,({'housing':'Жильё и ЖКУ','daily':'Повседневные расходы'})[x.categoryId]||'Категория '+x.categoryId,x.amount]),['credit','План платежей по кредиту',b.credit],['reserve','Плановый резерв',b.reserve]];}
+ function template(h,month){const b=modules.history.head(h).state.budgets.find(x=>x.month===month);if(!b)throw Error('Нет бюджета за этот месяц');return {format:'crewfin-proposal',version:1,databaseId:h.databaseId,revision:modules.history.head(h).id,month,changes:fields(b).map(([field,,old])=>({field,old,new:old}))};}
+ function prepare(o,h){if(!exact(o,['format','version','databaseId','revision','month','changes'])||o.format!=='crewfin-proposal'||o.version!==1||typeof o.month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.month)||!Array.isArray(o.changes)||!o.changes.length||o.changes.length>32)throw Error('Неподдерживаемый формат предложений');if(o.databaseId!==h.databaseId||o.revision!==modules.history.head(h).id)throw Error('Файл относится к другой или устаревшей версии базы');const s=modules.history.head(h).state,b=s.budgets.find(x=>x.month===o.month);if(!b)throw Error('Бюджет за этот месяц не найден');const allowed=new Map(fields(b).map(([k,n,v])=>[k,{label:n,old:v}])),seen=new Set(),rows=[];for(const c of o.changes){if(!exact(c,['field','old','new'])||typeof c.field!=='string'||!allowed.has(c.field)||seen.has(c.field)||![c.old,c.new].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=maxAmount))throw Error('Недопустимое или повторяющееся изменение');seen.add(c.field);const f=allowed.get(c.field);if(c.old!==f.old)throw Error('Исходные суммы изменились. Создайте новый файл');if(c.new!==c.old)rows.push({field:c.field,label:f.label,old:c.old,new:c.new});}if(!rows.length)throw Error('Файл не содержит изменений');const next=structuredClone(s);const nb=next.budgets.find(x=>x.month===o.month);for(const r of rows){if(r.field.startsWith('expense:'))nb.expenses.find(x=>x.categoryId===r.field.slice(8)).amount=r.new;else if(r.field==='income')nb.income=r.new;else if(r.field==='credit')nb.credit=r.new;else if(r.field==='reserve')nb.reserve=r.new;else bad();}const free=x=>modules.core.budget(x.income,x.expenses.map(e=>e.amount),x.credit,x.reserve).free;return {next,rows,month:o.month,oldFree:free(b),newFree:free(nb)};}
+ return {parse,template,prepare,maxFile};
+})();
+
+let proposalPending=null,proposalGeneration=0,proposalBusy=false,proposalBackup=null;
+function proposalCard(){return `<div class="card stack"><h2>Импорт предложений ChatGPT</h2><p class="muted">Только изменения плана бюджета. Ничего не применяется автоматически.</p><button type="button" id="proposalTemplate">Скачать шаблон текущего бюджета</button><small>Шаблон не зашифрован и содержит плановые суммы и идентификатор базы. Проверьте его перед передачей вместе с отчётом в ChatGPT. Попросите изменить только значения new (в копейках), сохранив структуру и старые значения.</small><label>Файл предложений JSON<input type="file" id="proposalFile" accept=".json,application/json"></label><p id="proposalStatus" role="status" class="muted"></p><div id="proposalPreview" class="stack" hidden><div id="proposalRows" class="stack"></div><p class="notice" id="proposalWarning"></p>${typeof vault!=='undefined'?'<button type="button" id="proposalBackup">Скачать контрольную зашифрованную копию</button><label class="help-setting"><input type="checkbox" id="proposalSaved" disabled> Я сохранил контрольную копию</label>':'<small>Тестовая версия: прежняя ревизия остаётся только в памяти, зашифрованной копии нет.</small>'}<div class="buttons"><button type="button" id="proposalCancel">Отмена</button><button type="button" class="primary" id="proposalApply" disabled>Применить изменения</button></div></div></div>`;}
+function resetProposal(){proposalGeneration++;proposalPending=null;proposalBackup=null;const p=$('proposalPreview');if(p)p.hidden=true;const r=$('proposalRows');if(r)r.replaceChildren();const f=$('proposalFile');if(f)f.value='';const b=$('proposalApply');if(b)b.disabled=true;const check=$('proposalSaved');if(check){check.checked=false;check.disabled=true;}const st=$('proposalStatus');if(st)st.textContent='';}
+function proposalActive(g){return g===proposalGeneration&&tab==='exchange'&&!!$('proposalStatus')&&!document.querySelector('.shell').hidden&&(typeof vault==='undefined'||unlocked);}
+function proposalStatus(t){if($('proposalStatus'))$('proposalStatus').textContent=t;}
+function showProposal(o,p){proposalPending=o;$('proposalRows').innerHTML=`<h3>Предлагаемые изменения · ${esc(p.month)}</h3>${p.rows.map(r=>`<div class="proposal-row"><span>${esc(r.label)}</span><div><span class="muted">${rub(r.old)}</span><span aria-hidden="true"> → </span><strong>${rub(r.new)}</strong></div></div>`).join('')}<div class="proposal-row"><span>Свободные средства по плану</span><div>${rub(p.oldFree)} → <strong class="${p.newFree<0?'negative':'positive'}">${rub(p.newFree)}</strong></div></div>`;$('proposalWarning').textContent='Изменится только план бюджета, а не реальные остатки и операции.';$('proposalPreview').hidden=false;$('proposalApply').disabled=typeof vault!=='undefined';}
+document.addEventListener('change',async e=>{if(e.target.id==='proposalSaved'){if($('proposalApply'))$('proposalApply').disabled=!proposalPending||!proposalBackup||!e.target.checked||proposalBusy;return;}if(e.target.id!=='proposalFile')return;const file=e.target.files?.[0];resetProposal();const g=proposalGeneration;if(!file)return;try{if(file.size>proposals.maxFile)throw Error('Файл больше 64 КБ');const text=await file.text();if(!proposalActive(g))return;const o=proposals.parse(text),p=proposals.prepare(o,history);showProposal(o,p);proposalStatus('Проверьте суммы перед подтверждением.');}catch(err){if(proposalActive(g))proposalStatus(String(err.message||err));}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!['proposalTemplate','proposalCancel','proposalBackup','proposalApply'].includes(b.id)||proposalBusy)return;const g=proposalGeneration;try{if(b.id==='proposalTemplate'){const o=proposals.template(history,current().month);downloadExchange(JSON.stringify(o,null,2),'crewfin-proposal-template.json','application/json');proposalStatus('Шаблон передан браузеру для скачивания.');return;}if(b.id==='proposalCancel'){resetProposal();proposalStatus('Изменения отменены.');return;}if(!proposalPending||!proposalActive(g))throw Error('Загрузите файл заново');const o=proposalPending,p=proposals.prepare(o,history);proposalBusy=true;b.disabled=true;if(b.id==='proposalBackup'){if(!unlocked||busy||!sessionKey)throw Error('Хранилище недоступно');const token=record.token,key=sessionKey;const copy=await vault.read(db);if(!proposalActive(g))return;if(copy?.token!==token||record.token!==token)throw Error('База изменилась. Откройте её заново');const packed=exchange.pack(copy);const verified=await vault.decryptWithKey(key,exchange.unpack(packed));if(!proposalActive(g))return;if(modules.history.compareHistories(history,verified)!=='same'||record.token!==token)throw Error('Контрольная копия не совпадает с текущей базой');downloadExchange(packed,'crewfin-before-proposal-'+new Date().toISOString().slice(0,10)+'.crewfin','application/json');proposalBackup={token,revision:o.revision};$('proposalSaved').disabled=false;$('proposalSaved').checked=false;proposalStatus('Проверьте, что файл сохранён, и отметьте галочку.');return;}
+ if(typeof vault!=='undefined'){if(!proposalBackup||!$('proposalSaved').checked||proposalBackup.token!==record.token||proposalBackup.revision!==o.revision)throw Error('Сначала сохраните контрольную копию');}
+ // update is synchronous in the demo; protected build awaits transactional saveHistory.
+ await update(s=>{const checked=proposals.prepare(o,history);s.budgets=checked.next.budgets;},true);if(!proposalActive(g))return;scenario=null;forecast=null;offerResult=null;message='Предложения применены. Предыдущая ревизия сохранена.';resetProposal();render();
+ }catch(err){if(proposalActive(g))proposalStatus(String(err.message||err));}finally{proposalBusy=false;if(proposalActive(g)&&b.isConnected){if(b.id==='proposalBackup')b.disabled=false;if(b.id==='proposalApply')b.disabled=!proposalPending||(typeof vault!=='undefined'&&(!proposalBackup||!$('proposalSaved')?.checked));}}});
+
+// Pure parser. Explicit negative RUB transactions only; no guessing totals or transfers.
+const smart=(()=>{
+ const types=[['smart-food','Продукты',/пят[её]рочка|магнит|перекр[её]сток|вкусвилл|продукт/i],['smart-transport','Транспорт',/такси|яндекс\s*go|метро|транспорт/i],['smart-car','Автомобиль',/азс|лукойл|заправка|бензин/i],['smart-cafe','Кафе и рестораны',/кафе|ресторан|кофейня/i],['smart-health','Здоровье',/аптека|медицин/i],['housing','Жильё и ЖКУ',/жку|коммунальн|аренда/i]];
+ const sample='Пятёрочка -1 250,00 ₽\nЯндекс Go -480,00 ₽\nАЗС Лукойл -2 100,00 ₽\nOzon -850,00 ₽';
+ function parse(text){if(typeof text!=='string'||text.length>20000)throw Error('Текст слишком большой');const rows=[],skipped=[];for(const raw of text.split(/\r?\n/)){const l=raw.trim();if(!l)continue;if(rows.length+skipped.length>=100)throw Error('Не более 100 строк за один импорт');const m=l.match(/^(.{1,100}?)\s+[-−–]\s*(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.](\d{1,2}))?\s*(?:₽|руб\.?|RUB)$/iu);if(!m||/перевод|возврат|пополнен|остаток|баланс|итого|всего|кредит|снятие|задолжен|комиссия|процент/i.test(m[1])){skipped.push(l.slice(0,120));continue;}const merchant=m[1].trim(),amount=Number(m[2].replace(/\s/g,''))*100+Number((m[3]||'').padEnd(2,'0'));if(!Number.isSafeInteger(amount)||amount<=0){skipped.push(l.slice(0,120));continue;}rows.push({merchant,amount,categoryId:types.find(t=>t[2].test(merchant))?.[0]||''});}return {rows,skipped};}
+ function validateDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;}
+ function check(rows,s,date,accountId){if(!validateDate(date))throw Error('Выберите дату покупок');const a=s.accounts.find(x=>x.id===accountId);if(!a||date<a.openedOn||(a.closedOn&&date>=a.closedOn))throw Error('Счёт недоступен на эту дату');const allowed=new Set([...s.categories.filter(c=>!c.archived).map(c=>c.id),...types.filter(t=>!s.categories.some(c=>c.id===t[0])).map(t=>t[0])]);const seen=new Set(s.operations.filter(o=>o.date===date&&o.accountId===accountId&&o.kind==='expense').map(o=>o.amount));return rows.map(r=>{if(!Number.isSafeInteger(r.amount)||r.amount<=0)throw Error('Неверная сумма');const duplicate=seen.has(r.amount);seen.add(r.amount);return {...r,duplicate,valid:allowed.has(r.categoryId)};});}
+ function apply(s,rows,date,accountId,makeId){const checked=check(rows,s,date,accountId);if(!checked.length||checked.some(r=>r.duplicate||!r.valid))throw Error('Исключите совпадения и выберите категории');for(const r of checked){if(!s.categories.some(c=>c.id===r.categoryId)){const t=types.find(t=>t[0]===r.categoryId);s.categories.push({id:t[0],label:t[1],archived:false});}s.operations.push({id:makeId(),date,accountId,kind:'expense',amount:r.amount,categoryId:r.categoryId});}}
+ return {types,sample,parse,check,apply};
+})();
+
+let smartRows=[],smartRevision=null,smartGeneration=0,smartBusy=false;
+function resetSmart(){smartRows=[];smartRevision=null;smartGeneration++;if($('smartText'))$('smartText').value='';if($('smartPreview'))$('smartPreview').replaceChildren();if($('smartApply'))$('smartApply').disabled=true;if($('smartImportInfo'))$('smartImportInfo').hidden=true;if($('smartImportBtn'))$('smartImportBtn').setAttribute('aria-expanded','false');}
+function smartCard(){const s=state(), month=current().month,summary=modules.ledger.summarizeOperations(s.operations,month);return `<section class="card stack"><div class="titleline import-title"><h2>Учёт расходов</h2><span class="eyebrow">SMART IMPORT</span></div><div class="metric" id="smartActual">${rub(summary.netExpense)}</div><small>Зафиксированные расходы за ${esc(month)}. Это неполный факт, отдельно от плана и подтверждённых остатков.</small>${Object.entries(summary.categoryNet).map(([k,v])=>row(esc(s.categories.find(c=>c.id===k)?.label||k),rub(v))).join('')}<button type="button" id="smartImportBtn" aria-expanded="false" aria-controls="smartImportInfo">SMART IMPORT · проверить текст операций</button><div id="smartImportInfo" class="stack" hidden><p class="notice">Распознавание фото в браузере пока недоступно. Вставьте текст, полученный после распознавания, или используйте тестовый пример. Только вымышленные данные. Одна покупка на строку: магазин − сумма ₽.</p><label>Дата покупок (одна дата на весь пакет)<input id="smartDate" type="date" value="${esc(month)}-04"></label><label>Счёт<select id="smartAccount">${s.accounts.filter(a=>a.closedOn===null).map(a=>`<option value="${esc(a.id)}" ${a.type==='current'?'selected':''}>${esc(a.label)}</option>`).join('')}</select></label><label>Текст операций<textarea id="smartText" rows="5" maxlength="20000" autocomplete="off" placeholder="Магазин -1250,00 ₽"></textarea></label><div class="buttons"><button id="smartSample" type="button">Тестовый пример</button><button id="smartParse" type="button">Распознать текст</button></div><div id="smartPreview" class="stack"></div><p id="smartStatus" role="status" class="muted"></p><button class="primary" id="smartApply" type="button" disabled>Подтвердить расходы</button><button type="button" id="smartCancel">Отмена</button></div></section>`;}
+function smartStatus(text){if($('smartStatus'))$('smartStatus').textContent=text;}
+function smartRefresh(){const preview=$('smartPreview');if(!preview)return;const s=state(),opts=[...s.categories.filter(c=>!c.archived).map(c=>[c.id,c.label]),...smart.types.filter(t=>!s.categories.some(c=>c.id===t[0])).map(t=>t.slice(0,2))];const picked=smartRows.filter(r=>r.selected);const checked=smart.check(picked,s,$('smartDate').value,$('smartAccount').value);let j=0;preview.innerHTML=smartRows.map((r,i)=>{const ch=r.selected?checked[j++]:null;return `<div class="smart-operation"><label class="help-setting"><input type="checkbox" data-smart-selected="${i}" ${r.selected?'checked':''}>${esc(r.merchant)} · ${rub(r.amount)}</label><label>Категория<select data-smart-category="${i}"><option value="">Выберите категорию</option>${opts.map(([k,n])=>`<option value="${esc(k)}" ${k===r.categoryId?'selected':''}>${esc(n)}</option>`).join('')}</select></label>${ch?.duplicate?'<small class="negative">Возможный дубль: совпадает дата, счёт и сумма. Снимите отметку, чтобы исключить.</small>':''}</div>`;}).join('')+`<strong>Выбрано: ${picked.length} · ${rub(modules.core.sum(picked.map(r=>r.amount)))}</strong>`;$('smartApply').disabled=smartBusy||!checked.length||checked.some(r=>r.duplicate||!r.valid);}
+function smartInvalidate(){smartRows=[];smartRevision=null;if($('smartPreview'))$('smartPreview').replaceChildren();if($('smartApply'))$('smartApply').disabled=true;smartStatus('Проверьте текст заново.');}
+document.addEventListener('input',e=>{if(e.target.id==='smartText')smartInvalidate();});
+document.addEventListener('change',e=>{if(!e.target.matches('#smartDate,#smartAccount,[data-smart-selected],[data-smart-category]'))return;try{if(e.target.dataset.smartSelected!==undefined)smartRows[Number(e.target.dataset.smartSelected)].selected=e.target.checked;if(e.target.dataset.smartCategory!==undefined)smartRows[Number(e.target.dataset.smartCategory)].categoryId=e.target.value;if(smartRows.length)smartRefresh();}catch(err){$('smartApply').disabled=true;smartStatus(String(err.message||err));}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!['smartSample','smartParse','smartApply','smartCancel'].includes(b.id)||smartBusy)return;try{if(b.id==='smartCancel'){resetSmart();return;}if(b.id==='smartSample'){$('smartText').value=smart.sample;smartInvalidate();return;}if(b.id==='smartParse'){smartInvalidate();const p=smart.parse($('smartText').value);smartRows=p.rows.map(r=>({...r,selected:true}));smartRevision=head(history).id;smartRefresh();smartStatus(`Найдено: ${p.rows.length}. Пропущено строк: ${p.skipped.length}. Проверьте сумму, дату и категорию; пропущенные строки не записываются.`);return;}if(smartRevision!==head(history).id)throw Error('База изменилась. Проверьте текст заново.');const rows=smartRows.filter(r=>r.selected).map(({merchant,selected,...r})=>r),date=$('smartDate').value,account=$('smartAccount').value,g=smartGeneration;smartBusy=true;b.disabled=true;await update(s=>smart.apply(s,rows,date,account,()=>id('op')));if(g!==smartGeneration)return;message='Расходы записаны. План и подтверждённые остатки не изменены.';render();}catch(err){smartStatus(String(err.message||err));if($('smartApply'))$('smartApply').disabled=true;}finally{smartBusy=false;}});
+
+// Protected preview only. No external dependencies. Browser-origin storage.
+const vault = (()=>{
+ const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true}), rounds=600000, max=5*1024*1024;
+ const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+ const hex=b=>Array.from(b,v=>v.toString(16).padStart(2,'0')).join('');
+ const aad=(kind,...v)=>enc.encode(JSON.stringify(['crew-finance-preview',1,kind,...v]));
+ const params=(iv,additionalData)=>({name:'AES-GCM',iv,additionalData,tagLength:128});
+ const bytes=(v,n)=>v instanceof Uint8Array && v.length===n;
+ function validate(r){if(!r||r.version!==1||r.iterations!==rounds||!bytes(r.salt,16)||!bytes(r.wrapIV,12)||!bytes(r.wrapped,48)||!bytes(r.iv,12)||typeof r.token!=='string'||!/^[0-9a-f]{32}$/.test(r.token)||!(r.data instanceof Uint8Array)||r.data.length<16||r.data.length>max+16)throw Error('Неподдерживаемая или повреждённая база');}
+ async function derive(password,salt){const raw=enc.encode(password);try{const base=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);return await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:rounds,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['wrapKey','unwrapKey']);}finally{raw.fill(0);}}
+ async function encrypt(h,key,r){modules.history.validateHistory(h);const plain=enc.encode(JSON.stringify(h));try{if(plain.length>max)throw Error('Достигнут лимит тестовой базы. Изменения не сохранены.');const token=hex(rand(16)),iv=rand(12);const data=new Uint8Array(await crypto.subtle.encrypt(params(iv,aad('data',token,hex(r.salt),hex(r.wrapIV),hex(r.wrapped))),key,plain));return {...r,token,iv,data};}finally{plain.fill(0);}}
+ async function create(password,h){const salt=rand(16),wrapIV=rand(12);const kek=await derive(password,salt);const temp=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);const wrapped=new Uint8Array(await crypto.subtle.wrapKey('raw',temp,kek,params(wrapIV,aad('key',hex(salt),rounds))));const key=await crypto.subtle.unwrapKey('raw',wrapped,kek,params(wrapIV,aad('key',hex(salt),rounds)),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);return {key,record:await encrypt(h,key,{version:1,iterations:rounds,salt,wrapIV,wrapped})};}
+ async function unlock(password,r,stage=()=>{}){stage('record');validate(r);stage('derive');const kek=await derive(password,r.salt);stage('unwrap');const key=await crypto.subtle.unwrapKey('raw',r.wrapped,kek,params(r.wrapIV,aad('key',hex(r.salt),rounds)),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);stage('decrypt');return {key,history:await decryptWithKey(key,r,stage)};}
+ async function decryptWithKey(key,r,stage=()=>{}){validate(r);const plain=new Uint8Array(await crypto.subtle.decrypt(params(r.iv,aad('data',r.token,hex(r.salt),hex(r.wrapIV),hex(r.wrapped))),key,r.data));try{stage('history');const h=JSON.parse(dec.decode(plain));modules.history.validateHistory(h);return h;}finally{plain.fill(0);}}
+ function open(){return new Promise((ok,no)=>{const req=indexedDB.open('crew-finance-recovery-check-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('vault');req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();ok(req.result)};req.onerror=()=>no(req.error);req.onblocked=()=>no(Error('Хранилище занято другой вкладкой'));});}
+ function read(db){return new Promise((ok,no)=>{const tx=db.transaction('vault','readonly'),req=tx.objectStore('vault').get('main');tx.oncomplete=()=>ok(req.result??null);tx.onabort=()=>no(tx.error||Error('Чтение прервано'));});}
+ function write(db,expected,record,keepPrevious=false){return new Promise((ok,no)=>{const tx=db.transaction('vault','readwrite'),store=tx.objectStore('vault'),req=store.get('main');let conflict=false;req.onsuccess=()=>{if((req.result?.token??null)!==expected){conflict=true;tx.abort();return;}if(keepPrevious&&req.result)store.put(req.result,'before-import');store.put(record,'main');};tx.oncomplete=()=>ok();tx.onabort=()=>no(Error(conflict?'Конфликт сохранения. Заблокируйте приложение и откройте заново.':'Запись прервана. Предыдущая версия сохранена, если хранилище доступно.'));});}
+ return {create,unlock,decryptWithKey,encrypt,open,read,write};
+})();
+
+'use strict';
+const {budget,parseRubles,protectedLimit,sum}=modules.core;
+const {createHistory,head,commit,latestCapital,allocationStatus}=modules.history;
+const {compareLoan,forecastLoan}=modules.loan;
+const {analyzeOffer,compareOffers,offerEarlyRepayment}=modules['credit-scope'];
+const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=n=>n==null?'Нет данных':(n/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+const num=n=>(n/100).toFixed(2).replace(/\.00$/,'');
+const amount=(x,neg=false)=>{const a=parseRubles(String(x));if(!neg&&a<0)throw Error('Сумма не может быть отрицательной');return a};
+const rate=x=>{if(!/^\d+(?:[.,]\d{1,4})?$/.test(String(x)))throw Error('Проверьте ставку');let n=Math.round(Number(String(x).replace(',','.'))*10000);if(n>10000000)throw Error('Слишком высокая ставка');return n};
+const pct=n=>Number.isFinite(n)?n.toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'—';
+const cats=[['housing','Жильё и ЖКУ',3900000],['daily','Повседневные расходы',3000000]];
+const seed={accounts:[{id:'a',label:'Накопительный счёт',type:'savings',openedOn:'2026-01-01',closedOn:null},{id:'b',label:'Основная карта',type:'current',openedOn:'2026-01-01',closedOn:null},{id:'c',label:'Наличные',type:'cash',openedOn:'2026-01-01',closedOn:null}],loans:[{id:'l',label:'Потребительский кредит',openedOn:'2026-01-01',closedOn:null,annualRate:90000,payment:2000000,paymentDay:15}],categories:cats.map(([id,label])=>({id,label,archived:false})),goals:[{id:'reserve',label:'Неприкосновенный резерв',target:10000000,protected:true,archived:false,targetDate:null},{id:'home',label:'Собственное жильё',target:100000000,protected:false,archived:false,targetDate:null}],allocations:[{accountId:'a',goalId:'reserve',amount:8000000},{accountId:'b',goalId:'home',amount:2000000}],operations:[],snapshots:[{id:'s0',date:'2026-11-30',status:'confirmed',replaces:null,accounts:[{id:'a',balance:8000000},{id:'b',balance:3500000},{id:'c',balance:500000}],debts:[{id:'l',balance:24000000}]}],budgets:[{month:'2026-12',income:15000000,expenses:cats.map(([categoryId,,amount])=>({categoryId,amount})),credit:2000000,reserve:700000}]};
+let history=createHistory('demo','r0','2026-12-04T00:00:00.000Z',seed),seq=0,tab='budget',theme='premium',creditTab='active',scenario=null,editor='',message='',offerResult=null,savedOffer=null,forecast=null;
+const state=()=>head(history).state, id=prefix=>prefix+crypto.randomUUID(), update=async (fn,keepPrevious=false)=>{let s=structuredClone(state());fn(s);const next=commit(history,head(history).id,id('r'),new Date().toISOString(),s);await saveHistory(next,keepPrevious);};
+const current=()=>state().budgets[0], calc=()=>{let b=current();return budget(scenario??b.income,b.expenses.map(x=>x.amount),b.credit,b.reserve)}, lastSnapshot=()=>state().snapshots.at(-1);
+const field=(name,label,value='',type='text',extra='')=>`<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;
+const card=(label,value,cls='')=>`<div class="card"><div class="muted">${label}</div><div class="metric ${cls}">${value}</div></div>`;
+const row=(label,value)=>`<div class="row"><span>${label}</span><strong>${value}</strong></div>`;
+const form=(kind,fields,submit='Сохранить')=>`<form data-form="${kind}" class="card"><div class="formgrid">${fields}</div><p class="error" role="alert"></p><div class="form-actions"><button class="primary" type="submit">${submit}</button>${['budget','capital','goal'].includes(kind)?'<button type="button" data-action="cancel">Отмена</button>':''}</div></form>`;
+const icons={budget:'<rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/>',capital:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9V5l14-3v4M16 12h5v5h-5a2.5 2.5 0 0 1 0-5Z"/>',credit:'<path d="M3 8l9-5 9 5M4 10h16M6 10v8m6-8v8m6-8v8M3 20h18"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',exchange:'<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>'};
+const navs=[['budget','Бюджет'],['capital','Капитал'],['credit','Кредит'],['goals','Цели'],['exchange','Обмен']];
+function render(){ resetReport();resetProposal();resetSmart();$('nav').innerHTML=navs.map(([k,n])=>`<button data-nav="${k}" ${tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>${n}</button>`).join('');$('screen').innerHTML=({budget:renderBudget,capital:renderCapital,credit:renderCredit,goals:renderGoals,exchange:renderExchange}[tab])()+(message?`<p class="notice" role="status" style="margin-top:12px">${esc(message)}</p>`:'');installHelp();}
+function renderBudget(){const b=current(),v=calc(),inc=scenario??b.income,share=inc?Math.max(0,Math.min(100,v.free/inc*100)):0;return `<div class="titleline"><h1>Бюджет</h1><span class="eyebrow">Декабрь 2026</span></div><div class="stack"><section class="card hero"><div><div class="eyebrow">Свободные средства · план</div><div class="metric ${v.free>=0?'positive':'negative'}" id="free">${rub(v.free)}</div><small>После расходов и резервов</small></div><div class="ring" style="background:conic-gradient(var(--green) ${share}%,var(--line) 0)"><b>${pct(inc?v.free/inc*100:0)}</b></div></section><div class="grid">${card('Доход',rub(inc))}${card('Расходы и резервы',rub(v.planned),'negative')}</div><div class="card stack"><h2>Сценарий дохода</h2><div class="buttons">${[['low','125 000',12500000],['base','План',null],['high','175 000',17500000]].map(([k,l,x])=>`<button data-scenario="${k}" aria-pressed="${scenario===x}">${l}</button>`).join('')}</div><small>Сценарий не меняет сохранённый план.</small></div><section class="card"><h2>Распределение бюджета</h2>${b.expenses.map(e=>row(esc(state().categories.find(c=>c.id===e.categoryId).label),rub(e.amount))).join('')}${row('Кредит',rub(b.credit))}${row('Резерв',rub(b.reserve))}<div class="strip">${[...b.expenses.map(x=>x.amount),b.credit,b.reserve,Math.max(0,v.free)].map((a,i)=>`<span style="width:${100*a/Math.max(1,v.planned+Math.max(0,v.free))}%;background:${['#7188a4','#89939f','var(--negative)','#596570','var(--green)'][i]}"></span>`).join('')}</div></section>${card('После закрытия кредита · в месяц',rub(v.afterCredit),'positive')}${editor==='budget'?form('budget',field('income','Доход, ₽',num(b.income))+b.expenses.map(e=>field(e.categoryId,state().categories.find(c=>c.id===e.categoryId).label+', ₽',num(e.amount))).join('')+field('credit','Платёж по кредиту, ₽',num(b.credit))+field('reserve','Резерв, ₽',num(b.reserve))):'<button class="primary" data-action="edit-budget">Изменить план</button>'}${smartCard()}</div>`;}
+function renderCapital(){let c=latestCapital(state()),sn=lastSnapshot(),a=allocationStatus(state());let reserve=state().goals.find(g=>g.protected),progress=a.progress.find(g=>g.id===reserve.id);return `<div class="titleline"><h1>Капитал</h1><span class="eyebrow">${esc(c.date)}</span></div><div class="stack">${card('Совокупные денежные средства',rub(c.assets),'positive')}<div class="grid">${card('Задолженность',rub(c.debt),'negative')}${card('Чистая позиция',rub(c.net),c.net<0?'negative':'positive')}</div><section class="card"><h2>Мои счета</h2>${sn.accounts.map(a=>row(esc(state().accounts.find(x=>x.id===a.id).label),rub(a.balance))).join('')}</section><section class="card"><h2>Неприкосновенный резерв</h2>${row('Выделено',rub(progress.allocated))}${row('Цель',rub(reserve.target))}${row('Дефицит резерва',rub(Math.max(0,reserve.target-progress.allocated)))}${!a.valid?'<p class="notice">Распределение превышает остатки по счетам. Проверьте цели.</p>':''}</section>${editor==='capital'?form('capital',field('date','Дата инвентаризации',sn.date,'date',`min="${sn.date}" required`)+sn.accounts.map(a=>field(a.id,state().accounts.find(x=>x.id===a.id).label+', ₽',num(a.balance))).join('')+field('debt','Остаток кредита, ₽',num(sn.debts[0].balance)),'Подтвердить остатки'):'<button class="primary" data-action="edit-capital">Обновить остатки</button>'}<small>Подтверждённых записей: ${state().snapshots.length}. Изменение остатков не считается доходом или расходом.</small></div>`;}
+function renderGoals(){const s=state(),a=allocationStatus(s);return `<div class="titleline"><h1>Финансовые цели</h1><button data-action="new-goal">+ Новая цель</button></div><div class="stack">${s.goals.filter(g=>!g.archived).map(g=>{const p=a.progress.find(p=>p.id===g.id);return `<section class="card stack"><div class="goal-title"><h2>${esc(g.label)}</h2><span class="positive">${pct(p.allocated/g.target*100)}</span></div><div class="metric">${rub(p.allocated)}</div><small>Цель: ${rub(g.target)}${g.targetDate?' · до '+esc(g.targetDate):''}</small><div class="bar"><span style="width:${Math.min(100,p.allocated/g.target*100)}%"></span></div>${g.protected?'<small>Неприкосновенные средства</small>':''}</section>`}).join('')}${editor==='goal'?form('goal',field('label','Название','','text','required maxlength="80"')+field('target','Целевая сумма, ₽','','text','required')+field('date','Желаемый срок','','date')+field('allocated','Начальная сумма, ₽','0')+`<label class="full">Выделить из счёта<select name="account">${s.accounts.map(a=>`<option value="${a.id}">${esc(a.label)}</option>`).join('')}</select></label>`,'Создать цель'):''}<small>Средства цели уже находятся на счетах и не прибавляются к капиталу повторно.</small></div>`;}
+let offerInputs={principal:'2500000',rate:'13',months:'60',payment:'60000',upfront:'0',monthly:'0',extra:'0'};
+const warningText={'payments-below-principal':'Сумма платежей меньше основного долга.','payment-insufficient':'Платёж не покрывает проценты или не уменьшает долг.','model-balance-remains':'При указанных условиях модель оставляет непогашенный долг.','model-pays-off-earlier':'В модели кредит закрывается раньше указанного срока.','payment-differs-from-model':'Платёж отличается от расчёта по аннуитетной модели. Проверьте условия банка.','nonpositive-net-proceeds':'Дополнительные расходы не меньше суммы кредита.'};
+function renderCredit(){return `<div class="titleline"><h1>Кредит</h1></div><div class="tabset"><button data-credit="active" aria-pressed="${creditTab==='active'}">Действующий кредит<small>ACTIVE CREDIT</small></button><button data-credit="scope" aria-pressed="${creditTab==='scope'}">Детальный анализ условий<small>CREDIT SCOPE</small></button></div>${creditTab==='active'?renderActive():renderScope()}`;}
+function renderActive(){let l=state().loans[0],p=lastSnapshot().debts[0].balance,b=forecastLoan({principal:p,annualRateUnits:l.annualRate,payment:l.payment}),a=allocationStatus(state()),g=a.progress.find(g=>g.protected),cap=latestCapital(state()),lim=protectedLimit(cap.assets,g.allocated,g.target,a.totalAllocated-g.allocated);return `<div class="stack">${card('Остаток задолженности',rub(p),'negative')}<div class="grid">${card('Ежемесячный платёж',rub(l.payment))}${card('Ставка годовых',pct(l.annualRate/10000))}</div><div class="card">${row('День платежа',l.paymentDay+'-е число')}${row('Прогноз погашения',b.payoffPeriods==null?'Не рассчитан':b.payoffPeriods+' мес.')}${row('Будущие проценты',rub(b.futureInterest))}</div><div class="card stack"><h2>Досрочное погашение</h2><p class="muted">Расчётный предел разового платежа после защиты целей: ${a.valid?rub(lim.limit):'не определён — проверьте распределение средств'}. Прочие обязательства не учтены.</p></div>${form('forecast',field('extra','Дополнительно каждый месяц, ₽',forecast?num(forecast.extra):'5000'),'Рассчитать сценарий')}${forecast?`<div class="card">${row('Новый срок',forecast.result.scenario.payoffPeriods==null?'Не рассчитан':forecast.result.scenario.payoffPeriods+' мес.')}${row('Экономия процентов',rub(forecast.result.interestSaved))}${row('Сокращение срока',forecast.result.monthsSaved==null?'—':forecast.result.monthsSaved+' мес.')}<p class="notice">Сценарий не меняет задолженность и не выполняет платежи.</p></div>`:''}<small>Приближённая месячная модель. Условия банка и календарное начисление процентов пока не учитываются полностью.</small></div>`;}
+function renderScope(){let o=offerResult,i=offerInputs;return `<div class="stack">${form('offer',field('principal','Сумма кредита, ₽',i.principal)+field('rate','Ставка годовых, %',i.rate)+field('months','Срок, месяцев',i.months,'number','min="1" max="600" step="1" required')+field('payment','Платёж банка, ₽ (или пусто)',i.payment)+field('upfront','Разовые расходы, ₽',i.upfront)+field('monthly','Доп. расходы в месяц, ₽',i.monthly)+field('extra','Досрочно в месяц, ₽',i.extra),'Рассчитать')}${o?`<div class="card"><div class="eyebrow">Итоговая сумма выплат</div><div class="metric" id="offerTotal">${rub(o.result.total)}</div><small>По введённому графику платежей</small></div><div class="grid">${card('Переплата',rub(o.result.overpayment),'negative')}${card('Переплата за весь срок',pct(o.result.overpaymentPercent),'negative')}</div><div class="card"><h2>Проверка условий</h2>${row('Расчётный платёж',rub(o.result.calculatedPayment))}${row('Платёж по предложению',rub(o.result.payment))}${row('Разница в месяц',rub(o.result.paymentDifference))}${row('Разница за срок',rub(o.result.paymentDifferenceTotal))}${row('Эффективная годовая оценка',o.result.effectiveAnnualPercent==null?'—':pct(o.result.effectiveAnnualPercent))}${row('Официальная ПСК','Не рассчитана')}${row('Остаток бюджета после кредита',rub(o.result.freeAfterOffer))}<small>Разовые расходы: ${rub(o.result.upfrontFees)}. Платёж сверх указанного отдельно не прибавляется.</small></div>${o.result.warnings.length?`<div class="notice">${o.result.warnings.map(x=>esc(warningText[x]||x)).join('<br>')}</div>`:''}<div class="card"><h2>Досрочное погашение</h2>${row('Сокращение срока',o.early.monthsSaved==null?'—':o.early.monthsSaved+' мес.')}${row('Экономия процентов',rub(o.early.interestSaved))}<small>Оценка только процентов, не учитывает возврат страховок и комиссий.</small></div><div class="buttons"><button data-action="remember-offer">Запомнить для сравнения</button>${savedOffer?'<button data-action="compare-offer">Сравнить с сохранённым</button>':''}</div>${o.comparison?`<div class="card"><h2>Текущее минус сохранённое</h2>${row('Разница итоговых выплат',rub(o.comparison.totalDifference))}${row('Разница переплаты',rub(o.comparison.overpaymentDifference))}${row('Разница в месяц',rub(o.comparison.monthlyDifference))}${!o.comparison.samePrincipal?'<small>Суммы кредитов отличаются; прямое сравнение ограничено.</small>':''}</div>`:''}`:''}<small>Оценка по равным месячным периодам, не официальная ПСК. Не вносит изменений в бюджет.</small></div>`;}
+function renderThemes(){ $('themes').innerHTML=[['premium','PREMIUM','Современный минимализм'],['industrial','INDUSTRIAL','Инженерный стиль'],['monolith','MONOLITH','Архитектурный минимализм']].map(([k,n,d],i)=>`<button class="themebutton" data-theme-choice="${k}" aria-pressed="${theme===k}"><span class="swatch" style="border-radius:${[12,2,7][i]}px">${i+1}</span><span><b>${n}</b><br><small>${d}</small></span></button>`).join('');}
+function settings(open){$('settings').hidden=!open;if(open){renderThemes();$('closeSettings').focus()}else $('settingsBtn').focus();}
+$('settingsBtn').addEventListener('click',()=>settings(true));$('closeSettings').addEventListener('click',()=>settings(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings').hidden)settings(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.type==='submit'&&b.closest('form'))return;let d=b.dataset;message='';if(d.themeChoice){theme=d.themeChoice;document.body.dataset.theme=theme;savePreferences();renderThemes();return}if(d.nav){if(editor&&!confirm('Закрыть форму без сохранения?'))return;tab=d.nav;editor='';render();window.scrollTo(0,0);return}if(d.credit){creditTab=d.credit;render();return}if(d.scenario){scenario=({low:12500000,base:null,high:17500000})[d.scenario];forecast=null;offerResult=null;render();return}switch(d.action){case'edit-budget':editor='budget';break;case'edit-capital':editor='capital';break;case'new-goal':editor='goal';break;case'cancel':editor='';break;case'remember-offer':if(offerResult){savedOffer=structuredClone(offerResult.offer);offerResult.comparison=null;message='Предложение сохранено в текущем сеансе.'}break;case'compare-offer':if(savedOffer&&offerResult)offerResult.comparison=compareOffers(savedOffer,offerResult.offer,calc().free);break;case'reset':quickLock();return;default:return}render();if(editor) $('screen').querySelector('form')?.scrollIntoView({block:'nearest'});});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(!f.matches('form[data-form]'))return;let v=Object.fromEntries(new FormData(f)),kind=f.dataset.form;try{message='';if(kind==='budget'){await update(s=>{let b=s.budgets[0];b.income=amount(v.income);b.credit=amount(v.credit);b.reserve=amount(v.reserve);for(let x of b.expenses)x.amount=amount(v[x.categoryId])});scenario=null;forecast=null;offerResult=null;editor='';message='План обновлён.'}else if(kind==='capital'){let old=lastSnapshot();if(v.date<old.date)throw Error('Дата не может быть раньше последней записи');await update(s=>s.snapshots.push({id:id('s'),date:v.date,status:'confirmed',replaces:v.date===old.date?old.id:null,accounts:old.accounts.map(a=>({id:a.id,balance:amount(v[a.id],true)})),debts:[{id:'l',balance:amount(v.debt)}]}));forecast=null;editor='';message='Остатки подтверждены. История сохранена в зашифрованной базе.'}else if(kind==='goal'){let label=v.label.trim();if(!label)throw Error('Введите название');let target=amount(v.target),allocated=amount(v.allocated);if(!target||allocated>target)throw Error('Проверьте целевую и начальную суммы');let gid=id('g');await update(s=>{s.goals.push({id:gid,label,target,protected:false,archived:false,targetDate:v.date||null});if(allocated)s.allocations.push({accountId:v.account,goalId:gid,amount:allocated})});editor='';message='Цель создана.'}else if(kind==='forecast'){let l=state().loans[0],extra=amount(v.extra);if(extra>Math.max(0,calc().free))throw Error('Дополнительный платёж превышает свободный месячный бюджет сценария');forecast={extra,result:compareLoan({principal:lastSnapshot().debts[0].balance,annualRateUnits:l.annualRate,payment:l.payment},{monthlyExtra:extra})}}else if(kind==='offer'){const offer={principal:amount(v.principal),annualRateUnits:rate(v.rate),months:Number(v.months),upfrontFees:amount(v.upfront),monthlyFees:amount(v.monthly)};if(v.payment.trim())offer.advertisedPayment=amount(v.payment);let result=analyzeOffer(offer,calc().free),early=offerEarlyRepayment(offer,amount(v.extra));offerInputs=v;offerResult={offer,result,early,comparison:null}}if(unlocked)render()}catch(err){if(!unlocked)return;const detail=String(err.message||err);f.querySelector('.error').textContent=detail.includes('Allocation')?'Недостаточно свободных средств на выбранном счёте.':/[A-Za-z]/.test(detail)?'Проверьте введённые данные. Суммы — до двух знаков после запятой.':detail;}});
+
+
+// Context help is static, local, and never derives markup from user-entered text.
+const helpText={
+ 'Свободные средства · план':'Плановый остаток на месяц: доход минус категории расходов, кредитный платёж и резерв. Это прогноз, а не остаток на банковском счёте.',
+ 'Доход':'Планируемые поступления за месяц. При выборе сценария здесь показан доход сценария; сохранённый план не меняется.',
+ 'Расходы и резервы':'Сумма плановых расходов, платежа по кредиту и зарезервированных средств. Резерв — плановое отложение, а не обязательно фактическая трата.',
+ 'Сценарий дохода':'Сравнивайте бюджет при разных доходах. Сценарий временный и не изменяет план. Кнопка «План» возвращает исходное значение.',
+ 'Распределение бюджета':'Плановые суммы по категориям, кредиту и резерву. Полоса показывает их доли и положительный свободный остаток.',
+ 'Кредит':'Плановый ежемесячный отток на кредит, включая тело долга и проценты. Это не сумма всей задолженности.',
+ 'Резерв':'Запланированная сумма на нерегулярные расходы. Уменьшает свободный бюджет, но сама по себе не означает движение денег.',
+ 'После закрытия кредита · в месяц':'Свободные средства по текущему сценарию плюс ежемесячный кредитный платёж. Предполагается, что другие доходы и расходы не меняются.',
+ 'Совокупные денежные средства':'Сумма подтверждённых остатков всех учтённых денежных счетов и наличных. Не включает отдельного повторного прибавления целей.',
+ 'Задолженность':'Общий остаток долгов по последней подтверждённой инвентаризации, а не будущие проценты.',
+ 'Чистая позиция':'Совокупные денежные средства минус задолженность. Может быть отрицательной; это не баланс карты.',
+ 'Мои счета':'Последние подтверждённые остатки. Перевод между своими счетами не увеличивает общий капитал.',
+ 'Неприкосновенный резерв':'Часть существующих денег, выделенная на защищённую цель. Не прибавляется к капиталу повторно.',
+ 'Выделено':'Сумма средств, выделенная на эту цель из учтённых счетов.',
+ 'Цель':'Необходимая сумма защищённого резерва.',
+ 'Дефицит резерва':'Недостающая часть резерва: целевая сумма минус выделенная, но не меньше нуля.',
+ 'Остаток задолженности':'Остаток основного долга по последней инвентаризации. Для полного закрытия банк может дополнительно начислить проценты.',
+ 'Ежемесячный платёж':'Обязательный регулярный платёж по условиям кредита. Может включать основной долг и проценты.',
+ 'Ставка годовых':'Номинальная годовая ставка по кредиту, не полная стоимость кредита (ПСК).',
+ 'День платежа':'Число месяца, на которое запланирован обязательный платёж. Фактическую дату уточняйте в графике банка.',
+ 'Прогноз погашения':'Оценка числа месячных платежей до закрытия долга при неизменных ставке и платеже; банковский календарь не учитывается.',
+ 'Будущие проценты':'Оценка суммы процентов от текущего остатка до закрытия при выбранной модели. Не включает уже уплаченные проценты.',
+ 'Досрочное погашение':'Сравнение обычного графика с дополнительными платежами. Денежные средства не списываются. Расчёт приблизительный.',
+ 'Новый срок':'Число месяцев до закрытия при выбранном дополнительном платеже.',
+ 'Экономия процентов':'Разница будущих процентов между обычным и досрочным графиками. Возврат комиссий и страховок не учтён.',
+ 'Сокращение срока':'На сколько месячных периодов раньше закрывается кредит в досрочном сценарии.',
+ 'Итоговая сумма выплат':'Заявленный или расчётный месячный платёж × срок плюс отдельно указанные разовые и ежемесячные расходы. Последний платёж в реальном графике может отличаться.',
+ 'Переплата':'Итоговая сумма выплат минус полученная сумма кредита. Включает отдельно введённые комиссии, а не только проценты.',
+ 'Переплата за весь срок':'Переплата, делённая на сумму кредита и умноженная на 100%. Не является годовой ставкой.',
+ 'Проверка условий':'Сравнение заявленного банком платежа с модельным аннуитетным платежом. Расхождение требует проверки договора, но не доказывает наличие скрытых комиссий.',
+ 'Расчётный платёж':'Оценка равного ежемесячного платежа по сумме, ставке и сроку без дополнительных расходов.',
+ 'Платёж по предложению':'Платёж из предложения банка; если поле пустое, используется расчётный платёж.',
+ 'Разница в месяц':'Заявленный (или модельный, если не введён) платёж минус расчётный платёж, без отдельно введённых расходов.',
+ 'Разница за срок':'Разница между заявленным и расчётным платежами, умноженная на количество месяцев.',
+ 'Эффективная годовая оценка':'Приближённая годовая стоимость по введённым денежным потокам, включая отдельно указанные расходы. Не официальная ПСК.',
+ 'Официальная ПСК':'Полная стоимость кредита по установленной методике. В этой версии не рассчитывается; сверяйте с договором банка.',
+ 'Остаток бюджета после кредита':'Свободный месячный бюджет минус новый регулярный платёж и отдельно заданные ежемесячные расходы. Разовые расходы оцениваются отдельно.',
+ 'Разница итоговых выплат':'Итоговые выплаты текущего предложения минус сохранённого. Отрицательная разница означает меньшую общую сумму текущего предложения.',
+ 'Разница переплаты':'Переплата текущего предложения минус переплата сохранённого.',
+ 'Ревизий в текущем сеансе':'Количество сохранённых состояний финансовой модели в памяти этой демонстрации. После перезагрузки история исчезает.',
+ 'Резервная копия':'Зашифрованный файл всей истории в защищённой сборке. Для восстановления нужен мастер-пароль; старые и конфликтующие версии отклоняются.',
+ 'Отчёт для ChatGPT':'Выберите месяц и разделы, затем проверьте содержимое JSON или CSV перед скачиванием. Файл не зашифрован. План бюджета не является фактическими расходами.',
+ 'Импорт предложений ChatGPT':'Загрузите JSON с предложениями для текущей ревизии бюджета. Проверьте старые и новые суммы. В защищённой сборке скачайте контрольную копию перед применением. Файл не исполняет команды.',
+ 'Smart Import':'Планируется локально распознавать суммы и категории со скриншотов. Реального распознавания в этой сборке нет.',
+ 'Учёт расходов':'Будущий ввод фактических расходов вручную и через Smart Import. Сейчас доступен только план бюджета.'
+};
+const fieldHelp={
+ budget:{income:'Плановый доход за месяц в рублях. Изменение записывается в зашифрованную тестовую базу и сбрасывает временный сценарий.',credit:'Плановый ежемесячный кредитный платёж, не остаток долга.',reserve:'Сумма, которую планируете отложить на нерегулярные расходы.'},
+ capital:{date:'Дата, на которую подтверждены остатки. Не может быть раньше последней инвентаризации.',debt:'Остаток основного долга на дату инвентаризации, без будущих процентов.'},
+ goal:{label:'Название новой цели. До 80 символов; не вводите личные данные в демонстрации.',target:'Сколько всего нужно накопить для цели. Сумма должна быть больше нуля.',date:'Необязательная желаемая дата достижения цели.',allocated:'Сколько уже выделено на цель из существующих денег. Не создаёт новый доход.',account:'Счёт, из которого выделяются начальные накопления. Нельзя выделить больше доступного остатка.'},
+ forecast:{extra:'Дополнительный ежемесячный платёж сверх обязательного. Не может превышать свободный месячный бюджет сценария.'},
+ offer:{principal:'Сумма нового кредита до отдельно уплачиваемых расходов.',rate:'Номинальная годовая ставка из предложения банка. Введите процент, например 13, а не 0,13.',months:'Количество ежемесячных платежей: от 1 до 600. Для пяти лет введите 60.',payment:'Равный ежемесячный платёж из предложения. Оставьте пустым для расчёта по ставке и сроку.',upfront:'Разовые расходы, например отдельно оплачиваемая страховка. Не включайте суммы, уже заложенные в платёж.',monthly:'Дополнительные регулярные расходы сверх платежа. Не дублируйте включённые в него расходы.',extra:'Дополнительный месячный взнос для моделирования досрочного погашения. Не меняет основной расчёт предложения.'}
+};
+let helpOn=true,activeHelp=null,pinned=false;
+const tooltip=$('contextHelp');
+function closeHelp(){if(activeHelp){activeHelp.querySelector('.help-btn')?.setAttribute('aria-expanded','false');activeHelp.querySelector('.help-btn')?.removeAttribute('aria-describedby');activeHelp.querySelector('input,select')?.removeAttribute('aria-describedby');}activeHelp=null;pinned=false;tooltip.hidden=true;}
+function showHelp(anchor, pin=false){if(!helpOn||!anchor)return;if(activeHelp!==anchor)closeHelp();activeHelp=anchor;pinned=pin;tooltip.textContent=anchor.dataset.help;tooltip.hidden=false;const btn=anchor.querySelector('.help-btn');btn?.setAttribute('aria-expanded','true');btn?.setAttribute('aria-describedby','contextHelp');anchor.querySelector('input,select')?.setAttribute('aria-describedby','contextHelp');const r=anchor.getBoundingClientRect(),t=tooltip.getBoundingClientRect();tooltip.style.left=Math.max(8,Math.min(innerWidth-t.width-8,r.left))+'px';tooltip.style.top=Math.max(8,r.bottom+t.height+8<=innerHeight?r.bottom+6:r.top-t.height-6)+'px';}
+function attachHelp(anchor,content,caption){if(!anchor||!content||anchor.dataset.help)return;anchor.dataset.help=content;const button=document.createElement('button');button.type='button';button.className='help-btn';button.setAttribute('aria-label','Подсказка: '+caption);button.setAttribute('aria-expanded','false');anchor.classList.add('help-anchor');anchor.append(button);}
+function installHelp(){closeHelp();const screen=$('screen');for(const el of screen.querySelectorAll('.card > .muted,.card .eyebrow,.card > h2,.card .row > span:first-child,.goal-title h2')){const label=el.textContent.trim();let content=helpText[label];if(!content&&el.closest('.goal-title'))content='Прогресс цели: выделенная сумма ÷ целевая сумма × 100%. Деньги уже находятся на счетах и не прибавляются повторно к капиталу.';if(!content&&el.closest('.row')&&tab==='capital')content='Подтверждённый остаток на этом счёте по состоянию на указанную дату.';if(!content&&el.closest('.row')&&tab==='budget')content='Плановые расходы данной категории за месяц, а не фактические покупки.';if(content)attachHelp(el,content,label);}
+ if(tab==='goals')for(const el of screen.querySelectorAll('.goal-title + .metric'))attachHelp(el,'Сумма уже выделенных накоплений. Не увеличивает общий капитал повторно.','Накоплено');
+ if(tab==='capital')attachHelp(screen.querySelector('.titleline .eyebrow'),'Дата последней подтверждённой инвентаризации, а не текущий банковский баланс.','Дата остатков');
+ if(tab==='budget')attachHelp(screen.querySelector('.titleline .eyebrow'),'Месяц планового бюджета. В этой демонстрации доступен только декабрь 2026 года.','Период бюджета');
+ for(const el of screen.querySelectorAll('.formgrid label')){const input=el.querySelector('input,select');if(!input)continue;const kind=input.closest('form').dataset.form,label=el.textContent.trim().split('\n')[0],content=fieldHelp[kind]?.[input.name]??(kind==='budget'?'Плановая сумма расходов этой категории за месяц.':kind==='capital'?'Фактический остаток на указанную дату. Допустим отрицательный остаток.':null);if(!content)continue;const wrap=document.createElement('div');wrap.className='help-field';if(el.classList.contains('full'))wrap.classList.add('full');el.before(wrap);wrap.append(el);attachHelp(wrap,content,input.name==='account'?'Выделить из счёта':label);}
+ const smart=$('smartImportBtn');if(smart)smart.addEventListener('click',()=>{const info=$('smartImportInfo');info.hidden=!info.hidden;smart.setAttribute('aria-expanded',String(!info.hidden));});
+}
+const preferenceKey='13.03crew.finance.recovery.preferences.v1';
+const allowedThemes=['premium','industrial','monolith'];
+function preferencesNotice(text){const n=$('prefsStatus');n.textContent=text;n.hidden=!text;}
+function loadPreferences(){try{const raw=localStorage.getItem(preferenceKey);if(raw!==null){const saved=JSON.parse(raw);if(saved&&allowedThemes.includes(saved.theme))theme=saved.theme;if(saved&&typeof saved.helpOn==='boolean')helpOn=saved.helpOn;}}catch{preferencesNotice('Настройки не удалось прочитать. Используются стандартные значения.');}document.body.dataset.theme=theme;$('helpEnabled').checked=helpOn;document.body.classList.toggle('help-off',!helpOn);}
+function savePreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify({theme,helpOn}));preferencesNotice('');}catch{preferencesNotice('Браузер не разрешает сохранить настройки. Они действуют только до закрытия страницы.');}}
+$('helpEnabled').addEventListener('change',e=>{helpOn=e.target.checked;document.body.classList.toggle('help-off',!helpOn);closeHelp();savePreferences();});
+loadPreferences();
+const anchorOf=e=>{if(!(e.target instanceof Element))return null;const el=e.target;return el.closest('[data-help]')||el.closest('.row,.hero,.card:has(> .metric)')?.querySelector('[data-help]')||null;};
+const hoverScope=a=>a.closest('.row,.hero,.card:has(> .metric)')||a;
+document.addEventListener('pointerover',e=>{const a=anchorOf(e);if(e.pointerType==='mouse'&&a&&!hoverScope(a).contains(e.relatedTarget)&&!pinned)showHelp(a);});
+document.addEventListener('pointerout',e=>{const a=anchorOf(e);if(a===activeHelp&&a&&!hoverScope(a).contains(e.relatedTarget)&&!pinned)closeHelp();});
+document.addEventListener('focusin',e=>{const a=anchorOf(e);if(a&&!pinned)showHelp(a);else if(!a)closeHelp();});
+document.addEventListener('focusout',e=>{const a=anchorOf(e);if(a&&a===activeHelp&&!a.contains(e.relatedTarget)&&!pinned)closeHelp();});
+document.addEventListener('click',e=>{const a=anchorOf(e);if(e.target.closest('.help-btn')){e.stopImmediatePropagation();if(pinned&&activeHelp===a)closeHelp();else showHelp(a,true);}else if(!a)closeHelp();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp();});window.addEventListener('resize',closeHelp);window.addEventListener('scroll',()=>{if(!pinned)closeHelp();else if(activeHelp)showHelp(activeHelp,true);},{passive:true});
+
+let db=null,record=null,sessionKey=null,epoch=0,busy=false,unlocked=false,lastActivity=0,lockTimer=null;
+const gate=$('vaultGate'),shell=document.querySelector('.shell'),gateForm=$('vaultForm'),gateError=$('vaultError'),status=$('vaultStatus');
+const passwordField=$('vaultPassword'),confirmField=$('vaultConfirm');
+let masterCandidate=null;
+function hidePasswords(ids){
+ for(const toggle of document.querySelectorAll('[data-password-visibility]')){
+  const targets=toggle.dataset.passwordVisibility.split(' ');
+  if(ids&&!targets.some(id=>ids.includes(id)))continue;
+  toggle.checked=false;
+  for(const id of targets){const field=$(id);if(field)field.type='password';}
+ }
+}
+document.addEventListener('change',e=>{
+ const targets=e.target.dataset?.passwordVisibility;
+ if(!targets)return;
+ for(const id of targets.split(' ')){const field=$(id);if(field)field.type=e.target.checked?'text':'password';}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidePasswords();});
+function masterStep(confirming=false){
+ hidePasswords(['vaultPassword','vaultConfirm']);
+ $('vaultPasswordRow').hidden=confirming;passwordField.disabled=confirming;passwordField.required=!confirming;
+ $('confirmRow').hidden=!confirming;confirmField.disabled=!confirming;confirmField.required=confirming;
+ $('masterBack').hidden=!confirming;
+ $('vaultTitle').textContent=record?'Разблокировка':confirming?'Подтвердите мастер-пароль':'Создайте мастер-пароль';
+ $('vaultSubmit').textContent=record?'Разблокировать':confirming?'Создать хранилище':'Продолжить';
+}
+function resetMaster(){masterCandidate=null;passwordField.value='';confirmField.value='';masterStep();}
+$('masterBack').addEventListener('click',()=>{resetMaster();gateError.textContent='';passwordField.focus();});
+function clearSession(){closePicker();resetReport();resetProposal();resetSmart();history=null;scenario=null;editor='';message='';offerResult=null;savedOffer=null;forecast=null;offerInputs={principal:'2500000',rate:'13',months:'60',payment:'60000',upfront:'0',monthly:'0',extra:'0'};tab='budget';creditTab='active';$('screen').replaceChildren();$('nav').replaceChildren();$('settings').hidden=true;closeHelp();tooltip.textContent='';}
+function showGate(){$('quickGate').hidden=true;shell.hidden=true;shell.inert=true;gate.hidden=false;gateForm.hidden=true;resetMaster();$('restorePassword').value='';hidePasswords(['restorePassword']);}
+function lockVault(reason='Приложение заблокировано.'){epoch++;unlocked=false;sessionKey=null;forgetQuick();clearTimeout(lockTimer);clearSession();showGate();status.textContent=reason;if(!busy)void refreshGate();}
+async function refreshGate(){try{if(!db)throw Error('Хранилище недоступно');record=await vault.read(db);resetMaster();gateForm.hidden=false;gateError.textContent='';}catch{gateForm.hidden=true;gateError.textContent='Локальное хранилище недоступно. Запись отключена. Нужен поддерживаемый браузер и стабильный адрес приложения.';}}
+function touchVault(){if(!unlocked)return;lastActivity=Date.now();clearTimeout(lockTimer);lockTimer=setTimeout(()=>quickLock('Блокировка после 3 минут бездействия.'),180000);}
+async function initSecure(){showGate();clearSession();try{if(!isSecureContext||!crypto.subtle||!indexedDB)throw Error();db=await vault.open();await refreshGate();}catch{$('restoreSubmit').disabled=true;gateError.textContent='Шифрование или локальное хранилище недоступны. Приложение не будет сохранять данные.';}}
+function openSession(h,key,r){$('restoreFile').value='';$('restorePassword').value='';$('restoreError').textContent='';history=h;sessionKey=key;record=r;unlocked=true;gate.hidden=true;$('quickGate').hidden=true;shell.hidden=false;shell.inert=false;status.textContent='';gateError.textContent='';touchVault();render();}
+gateForm.addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();if(busy||unlocked)return;let password;hidePasswords(['vaultPassword','vaultConfirm']);gateError.textContent='';
+if(!record){
+ if(masterCandidate===null){const first=passwordField.value;passwordField.value='';if(first.length<12||first.length>256){gateError.textContent='Мастер-пароль должен содержать от 12 до 256 символов.';return;}masterCandidate=first;masterStep(true);confirmField.focus();return;}
+ const repeat=confirmField.value;confirmField.value='';if(repeat!==masterCandidate){gateError.textContent='Пароли не совпадают. Повторите ввод или начните заново.';confirmField.focus();return;}
+ password=masterCandidate;masterCandidate=null;masterStep();
+}else{password=passwordField.value;passwordField.value='';}
+if(!password||password.length>256){gateError.textContent='Проверьте пароль.';return;}
+const creating=!record;busy=true;$('vaultSubmit').disabled=true;const attempt=epoch;let stage='localRead';
+try{
+ const currentRecord=await vault.read(db);
+ if(currentRecord){
+  if(creating){stage='conflict';throw Error('База уже существует');}
+  const out=await vault.unlock(password,currentRecord,value=>{stage=value;});
+  if(epoch===attempt)prepareQuick(out.history,out.key,currentRecord);
+ }else{
+  if(record){stage='conflict';throw Error('База исчезла');}
+  stage='create';
+  const h=createHistory(id('db'),id('r'),new Date().toISOString(),seed);
+  const out=await vault.create(password,h);
+  const verified=await vault.unlock(password,exchange.unpack(exchange.pack(out.record)),value=>{stage=value;});
+  if(modules.history.compareHistories(h,verified.history)!=='same'){stage='history';throw Error('Проверка новой базы не пройдена');}
+  if(epoch!==attempt)return;
+  stage='write';await vault.write(db,null,out.record);
+  if(epoch===attempt)prepareQuick(verified.history,verified.key,out.record);
+ }
+}catch{
+ if(epoch===attempt)gateError.textContent='['+stage+'] '+(stage==='unwrap'?'Мастер-пароль не открывает ключ базы. Проверьте ввод с помощью «Показать пароль».':(restoreMessages[stage]||'Не удалось открыть хранилище.'))+' Данные не перезаписаны.';
+}finally{password='';busy=false;$('vaultSubmit').disabled=false;if(!unlocked&&epoch!==attempt)await refreshGate();}
+});
+async function saveHistory(next,keepPrevious=false){if(!unlocked||!sessionKey||busy)throw Error('Приложение заблокировано или занято');const attempt=epoch,expected=record.token,key=sessionKey,old=record;busy=true;shell.inert=true;try{const encrypted=await vault.encrypt(next,key,old);if(epoch!==attempt)throw Error('Приложение заблокировано; изменения не сохранены');await vault.write(db,expected,encrypted,keepPrevious);if(epoch!==attempt)throw Error('Приложение заблокировано; проверьте сохранённую запись после входа');record=encrypted;history=next;}finally{busy=false;if(unlocked)shell.inert=false;else await refreshGate();}}
+$('vaultLock').addEventListener('click',()=>quickLock());$('quickFullLock').addEventListener('click',()=>lockVault());
+for(const type of ['pointerdown','keydown','input'])document.addEventListener(type,()=>{if(unlocked&&Date.now()-lastActivity>=180000)quickLock('Блокировка после бездействия.');else touchVault();},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(unlocked)quickLock('Блокировка при уходе в фон.');else if(busy||masterCandidate!==null||quickStage==='setup'||quickStage==='confirm')lockVault('Настройка прервана. Введите мастер-пароль.');}});window.addEventListener('pagehide',()=>{if(unlocked||busy||quickKey||masterCandidate!==null)lockVault();});
+async function exportBackup(){
+ if(!unlocked||busy||!$('backupPassword'))return;
+ let pass=$('backupPassword').value;$('backupPassword').value='';hidePasswords(['backupPassword']);
+ const statusNode=$('backupStatus');
+ if(!pass||pass.length>256){statusNode.textContent='Введите мастер-пароль для проверки копии.';return;}
+ const attempt=epoch;let stage='localRead';busy=true;shell.inert=true;statusNode.textContent='Проверяем копию…';
+ try{
+  const current=await vault.read(db);
+  if(!unlocked||attempt!==epoch)return;
+  if(current?.token!==record.token){stage='conflict';throw Error('База изменилась в другой вкладке');}
+  const packed=exchange.pack(current);
+  const out=await vault.unlock(pass,exchange.unpack(packed),value=>{stage=value;});
+  if(modules.history.compareHistories(history,out.history)!=='same'){stage='history';throw Error('История не совпадает');}
+  stage='localRead';const latest=await vault.read(db);
+  if(!unlocked||attempt!==epoch)return;
+  if(latest?.token!==current.token||record?.token!==current.token){stage='conflict';throw Error('База изменилась');}
+  stage='download';downloadExchange(packed,'crewfin-'+new Date().toISOString().slice(0,10)+'.crewfin','application/octet-stream');
+  statusNode.textContent='Копия проверена мастер-паролем и передана браузеру для скачивания.';
+ }catch(err){
+  if(unlocked&&attempt===epoch&&statusNode.isConnected)statusNode.textContent='['+stage+'] '+(stage==='unwrap'?'Мастер-пароль не открывает ключ базы. Файл не создан.':(restoreMessages[stage]||'Не удалось подготовить копию.'));
+ }finally{pass='';busy=false;if(unlocked)shell.inert=false;else await refreshGate();}
+}
+const restoreForm=$('restoreForm');
+// Stage-specific errors without logging secrets, file contents, or financial data.
+const restoreMessages={read:'Не удалось прочитать файл.',format:'Неподдерживаемая структура файла или повреждённый JSON.',record:'Неверные параметры зашифрованной копии.',derive:'Браузер не смог получить ключ из мастер-пароля.',unwrap:'Ключ копии не открылся: мастер-пароль не совпадает либо повреждены параметры ключа.',decrypt:'Ключ принят, но зашифрованная база не прошла проверку целостности.',history:'Ключ принят, но структура расшифрованной истории не прошла проверку.',compatibility:'История несовместима с текущим интерфейсом.',localRead:'Не удалось прочитать локальное хранилище.',localUnlock:'Копия открылась, но существующая база не открылась с этим паролем.',conflict:'Копия конфликтует с существующей базой.',confirm:'Восстановление прервано. Оставайтесь на странице до подтверждения.',write:'Не удалось сохранить копию в локальном хранилище.'};
+restoreForm.addEventListener('submit',async e=>{
+ e.preventDefault();e.stopPropagation();if(busy||unlocked||!db)return;
+ const file=$('restoreFile').files[0];let pass=$('restorePassword').value;$('restorePassword').value='';hidePasswords(['restorePassword']);$('restoreError').textContent='';
+ if(!file||file.size>exchange.maxFile||!pass||pass.length>256){$('restoreError').textContent='Выберите копию до 8 МиБ и введите пароль.';return;}
+ busy=true;const attempt=epoch;$('restoreSubmit').disabled=true;$('vaultSubmit').disabled=true;let stage='read';
+ try{
+  const text=await file.text();stage='format';const incoming=exchange.unpack(text);
+  const out=await vault.unlock(pass,incoming,value=>{stage=value;});
+  stage='compatibility';exchange.compatible(out.history,seed);
+  stage='localRead';const local=await vault.read(db);let localHistory=null;
+  if(local){stage='localUnlock';localHistory=(await vault.unlock(pass,local)).history;}
+  stage='conflict';exchange.canRestore(localHistory,out.history);
+  stage='confirm';if(epoch!==attempt)throw Error('Восстановление прервано');
+  if(!confirm(`Проверена копия: ${out.history.revisions.length} ревизий. ${local?'Будет добавлена новая история; прежняя зашифрованная запись сохранится внутри хранилища.':'Будет создана база из копии.'} Продолжить?`))return;
+  if(epoch!==attempt)throw Error('Восстановление прервано');stage='write';await vault.write(db,local?.token??null,incoming,true);
+  if(epoch===attempt){record=incoming;status.textContent='Копия восстановлена. Введите мастер-пароль для входа.';}
+ }catch(err){const specific=['format','compatibility','conflict','write'].includes(stage)&&typeof err.message==='string'&&/^[А-Яа-яЁё]/.test(err.message)?err.message:restoreMessages[stage];$('restoreError').textContent=`[${stage}] ${specific||'Восстановление не выполнено.'}`;}
+ finally{pass='';busy=false;$('restoreSubmit').disabled=false;$('vaultSubmit').disabled=false;$('restoreFile').value='';await refreshGate();}
+});
+
+// Session-only quick lock. No PIN-derived persistent encryption key; no PIN stored on disk.
+let quickStage='off',quickPin='',quickCandidate='',quickEntered='',quickKey=null;
+function forgetQuick(){quickStage='off';quickPin='';quickCandidate='';quickEntered='';quickKey=null;$('quickError').textContent='';$('quickDots').textContent='';}
+function paintQuick(){const setup=quickStage==='setup',confirming=quickStage==='confirm';$('quickTitle').textContent=setup?'Создайте PIN-код':confirming?'Подтвердите PIN-код':'Введите PIN-код';$('quickHint').textContent=setup?'6 цифр для быстрого входа в текущем сеансе.':confirming?'Повторите комбинацию.':'Количество попыток не ограничено.';$('quickDots').textContent='●'.repeat(quickEntered.length)+'○'.repeat(6-quickEntered.length);$('quickDots').setAttribute('aria-label',`Введено ${quickEntered.length} из 6 цифр`);}
+function showQuick(){gate.hidden=true;shell.hidden=true;shell.inert=true;$('quickGate').hidden=false;paintQuick();}
+function prepareQuick(h,key,r){record=r;quickKey=key;sessionKey=null;unlocked=false;clearSession();quickStage='setup';quickEntered='';quickCandidate='';quickPin='';$('quickError').textContent='';showQuick();}
+function quickLock(reason='Приложение заблокировано.') {if(!unlocked)return;if(busy||!quickPin||!sessionKey){lockVault(reason);return;}epoch++;unlocked=false;quickKey=sessionKey;sessionKey=null;clearTimeout(lockTimer);clearSession();quickStage='locked';quickEntered='';$('quickError').textContent='';showQuick();}
+async function quickOpen(){if(busy||!quickKey)return;busy=true;const attempt=epoch,key=quickKey;try{const r=await vault.read(db);if(!r||r.token!==record.token)throw Error('База изменена. Требуется мастер-пароль.');const h=await vault.decryptWithKey(key,r);if(epoch!==attempt)return;quickStage='open';quickKey=null;quickEntered='';quickCandidate='';$('quickError').textContent='';openSession(h,key,r);}catch{if(epoch===attempt)lockVault('База изменилась или недоступна. Введите мастер-пароль.');}finally{busy=false;if(!unlocked&&quickStage==='off')await refreshGate();}}
+function quickTap(k){if(busy||!['setup','confirm','locked'].includes(quickStage))return;$('quickError').textContent='';if(k==='Backspace'){quickEntered=quickEntered.slice(0,-1);paintQuick();return;}if(!/^[0-9]$/.test(k))return;quickEntered+=k;if(quickEntered.length===6){const v=quickEntered;quickEntered='';if(quickStage==='setup'){quickCandidate=v;quickStage='confirm';}else if(quickStage==='confirm'){if(v===quickCandidate){quickPin=v;quickCandidate='';void quickOpen();}else $('quickError').textContent='PIN-коды не совпадают. Повторите ввод.';}else if(v===quickPin){void quickOpen();}else $('quickError').textContent='Неверный PIN-код. Попробуйте ещё раз.';}paintQuick();}
+$('quickGate').addEventListener('click',e=>{const b=e.target.closest('[data-quick-key]');if(b)quickTap(b.dataset.quickKey);});document.addEventListener('keydown',e=>{if(!$('quickGate').hidden&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(/^[0-9]$/.test(e.key)||e.key==='Backspace')){e.preventDefault();quickTap(e.key);}});
+
+void initSecure();</script></body></html>
