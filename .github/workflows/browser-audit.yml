@@ -33,15 +33,15 @@ jobs:
           const {join}=require('node:path');
           const {createServer}=require('node:http');
           const assert=require('node:assert/strict');
-          const {chromium,webkit}=require('playwright');
+          const {chromium,webkit,devices}=require('playwright');
           const old=execFileSync('git',['show','5cce2c1a6c753d0a99490c5cee0276c8f6a5e359:index.html']);
           const current=readFileSync('index.html');
-          const isolated=readFileSync('finance-test.html');
+          const isolated=readFileSync('finance-test-0811.html');
           let content=old;
           const server=createServer((req,res)=>{
-            if(!['/finance/','/finance/finance-test.html'].includes(req.url)){res.writeHead(404);res.end();return;}
+            if(!['/finance/','/finance/finance-test-0811.html'].includes(req.url)){res.writeHead(404);res.end();return;}
             res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
-            res.end(req.url.endsWith('/finance-test.html')?isolated:content);
+            res.end(req.url.endsWith('/finance-test-0811.html')?isolated:content);
           });
           const password='Synthetic test only 12345!';
           const pin='835194';
@@ -59,7 +59,7 @@ jobs:
               const url='http://127.0.0.1:'+server.address().port+'/finance/';
               const type={chromium,webkit}[process.env.AUDIT_BROWSER];
               browser=await type.launch();
-              const context=await browser.newContext({acceptDownloads:true});
+              const context=await browser.newContext({...devices['iPhone 13'],acceptDownloads:true});
               const source=await context.newPage();
               const errors=[];
               source.on('pageerror',e=>{errors.push(String(e));console.log('Synthetic test runtime error:',e.name,e.message);});
@@ -156,20 +156,22 @@ jobs:
                 await amount(second);
                 console.log('PASS verified backup restores in opposite browser engine');
               }
-              await source.setViewportSize({width:390,height:844});
-              await source.goto(url+'finance-test.html');
-              await waitText(source,'#vaultTitle','Создайте мастер-пароль');
+              await source.reload();
+              await waitText(source,'#vaultTitle','Разблокировка');
               const toggle=source.locator('[data-password-visibility="vaultPassword vaultConfirm"]');
-              const layout=await toggle.evaluate(input=>{
-                const checkbox=input.getBoundingClientRect();
-                const text=[...input.parentElement.childNodes].find(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim());
-                const range=document.createRange();
-                range.selectNodeContents(text);
-                const label=range.getBoundingClientRect();
-                return {width:checkbox.width,gap:label.left-checkbox.right,right:label.right,viewport:innerWidth};
-              });
-              assert.equal(layout.width,18);
-              assert.ok(layout.gap>=0 && layout.gap<=16 && layout.right<=layout.viewport,JSON.stringify(layout));
+              async function checkPasswordLayout(){
+                const layout=await toggle.evaluate(input=>{
+                  const checkbox=input.getBoundingClientRect();
+                  const label=input.parentElement.querySelector('span').getBoundingClientRect();
+                  return {width:checkbox.width,gap:label.left-checkbox.right,right:label.right,viewport:innerWidth};
+                });
+                assert.equal(layout.width,18);
+                assert.ok(layout.gap>=0 && layout.gap<=12 && layout.right<=layout.viewport,JSON.stringify(layout));
+              }
+              await checkPasswordLayout();
+              await source.getByRole('link',{name:'Открыть отдельную тестовую базу 0.8.11'}).click();
+              await waitText(source,'#vaultTitle','Создайте мастер-пароль');
+              await checkPasswordLayout();
               const testPassword='Independent synthetic test 7023!';
               await source.locator('#vaultPassword').fill(testPassword);
               await toggle.check();
