@@ -144,7 +144,7 @@
   function bankOperations(result, defaultYear) {
     const rows = visualRows(result.tsv || '',result.text || '');
     const purchases=[], incoming=[];
-    let date='', foundHeader=false, pending='';
+    let date='', foundHeader=false, pending='', lastOperation=null;
     const categoryLine=/^(супермаркеты|продукты|кафе и рестораны|транспорт|аптеки|входящие переводы|исходящие переводы|переводы|прочее|покупки)$/iu;
     for (const raw of rows) {
       const line=raw.trim().replace(/[−–—‒]/gu,'-').replace(/^[|•©®]+\s*/u,'');
@@ -153,12 +153,13 @@
       if (header) {
         date=(header[3]||defaultYear)+'-'+String(russianMonths.indexOf(header[2].toLowerCase())+1).padStart(2,'0')+'-'+header[1].padStart(2,'0');
         foundHeader=true;
-        pending='';
+        pending='';lastOperation=null;
         continue;
       }
       if (categoryLine.test(line)) {
         const last=purchases.at(-1);
-        if (last && /^(супермаркеты|продукты)$/iu.test(line)) last.categoryId='smart-food';
+        if (last && last===lastOperation && /^(исходящие переводы|переводы)$/iu.test(line)) purchases.pop();
+        if (last && last===lastOperation && /^(супермаркеты|продукты)$/iu.test(line)) last.categoryId='smart-food';
         continue;
       }
       const amountMatch=line.match(signedAmount);
@@ -171,6 +172,7 @@
       const amount=Number(amountMatch[2].replace(/\s/g,''))*100+Number(amountMatch[3]||0);
       if (!/[a-zа-яё]{2}/iu.test(merchant)||!Number.isSafeInteger(amount)||amount<=0||/итого|баланс|остаток/iu.test(merchant)) continue;
       const entry={merchant,date,amount,categoryId:''};
+      lastOperation=entry;
       if (amountMatch[1]==='+') incoming.push(entry);
       else if (!/перевод|снятие|пополнение/iu.test(merchant)) purchases.push(entry);
     }
