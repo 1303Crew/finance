@@ -83,7 +83,7 @@
       await worker.setParameters({tessedit_pageseg_mode:tesseract.PSM.SPARSE_TEXT});
       const second=(await read()).data;
       const alternate=bankOperations(second,defaultYear);
-      if (alternate.isBank && (!primary.isBank || alternate.purchases.length+alternate.incoming.length>primary.purchases.length+primary.incoming.length))
+      if (alternate.isBank && (!primary.isBank || bankScore(alternate)>bankScore(primary)))
         return {...second, bank:alternate};
       if (!primary.isBank && suggest(second.text).total) return {...second, bank:alternate};
       return {...first, bank:primary};
@@ -124,7 +124,7 @@
   const signedAmount = /([+-])\s*((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+)|\d+)(?:[,.](\d{2}))?\s*(?:₽|руб\.?|RUB|[РP])?\s*$/iu;
 
   const salaryLabel = /^(?:зарплата|заработная\s+плата)(?=\s|[.:]|$)/iu;
-  const unsignedSalaryAmount = /(?:^|\s)((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+)|\d+)(?:[,.](\d{2}))?\s*(?:₽|руб\.?|RUB|[РP])\s*$/iu;
+  const unsignedBankAmount = /(?:^|\s)((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+)|\d+)(?:[,.](\d{2}))?\s*(?:₽|руб\.?|RUB|[РP])\s*$/iu;
 
   function cleanBankLine(raw) {
     return raw.trim().replace(/[−–—‒]/gu,'-').replace(/^[|•©®]+\s*/u,'')
@@ -149,56 +149,58 @@
     return rows.map(row=>row.words.sort((left,right)=>left.left-right.left).map(word=>word.value).join(' '));
   }
 
+  function bankScore(result) {
+    const certain=result.purchases.length+result.incoming.length;
+    return 2*certain+result.uncertain.length;
+  }
+
   function bankOperations(result, defaultYear) {
     const rows=visualRows(result.tsv || '',result.text || '').map(cleanBankLine).filter(Boolean);
-    const purchases=[],incoming=[];
-    let date='',foundHeader=false,pending='',lastOperation=null,foundSalary=false;
-    const categoryLine=/^(супермаркеты|продукты|кафе и рестораны|транспорт|аптеки|входящие переводы|исходящие переводы|переводы|прочее|покупки)$/iu;
+    const purchases=[],incoming=[],uncertain=[];
+    let date='',foundHeader=false,pending='',foundBankLabel=false;
+    const purchaseLabel=/^(супермаркеты|продукты|кафе и рестораны|транспорт|аптеки|покупки)$/iu;
+    const incomeLabel=/^входящ(?:ий|ие)\s+перевод/iu;
+    const otherLabel=/^(исходящие переводы|переводы|прочее)$/iu;
     for (const [index,line] of rows.entries()) {
       const header=line.match(dayHeader);
       if (header) {
         date=(header[3]||defaultYear)+'-'+String(russianMonths.indexOf(header[2].toLowerCase())+1).padStart(2,'0')+'-'+header[1].padStart(2,'0');
         foundHeader=true;
-        pending='';lastOperation=null;
+        pending='';
         continue;
       }
-      if (salaryLabel.test(line)&&!signedAmount.test(line)&&!unsignedSalaryAmount.test(line)) {
-        pending='';lastOperation=null;
-        continue;
-      }
-      if (categoryLine.test(line)) {
-        const last=purchases.at(-1);
-        if (last && last===lastOperation && /^(исходящие переводы|переводы)$/iu.test(line)) purchases.pop();
-        if (last && last===lastOperation && /^(супермаркеты|продукты)$/iu.test(line)) last.categoryId='smart-food';
+      const signed=line.match(signedAmount);
+      const unsigned=signed?null:line.match(unsignedBankAmount);
+      const match=signed||unsigned;
+      if (!match) {
+        if (salaryLabel.test(line)||incomeLabel.test(line)||purchaseLabel.test(line)||otherLabel.test(line)) {
+          pending='';
+          continue;
+        }
+        pending=/[a-zа-яё]{2}/iu.test(line)&&!/\d+[,.]\d+|\b(?:RUB|TOTAL)\b|итого|остаток|баланс/iu.test(line)?line:'';
         continue;
       }
 
-      const salary=salaryLabel.test(line)||salaryLabel.test(rows[index+1]||'');
-      const signed=line.match(signedAmount);
-      const unsigned=!signed&&salary?line.match(unsignedSalaryAmount):null;
-      const match=signed||unsigned;
-      if (!match) {
-        pending=/[a-zа-яё]{2}/iu.test(line) && !/\d+[,.]\d+|\b(?:RUB|TOTAL)\b|итого|остаток|баланс/iu.test(line)?line:'';
-        continue;
-      }
-      const [,sign,whole,fraction]=signed||[null,'+',unsigned[1],unsigned[2]];
+      const subtitle=rows[index+1]||'';
+      const salary=salaryLabel.test(line)||salaryLabel.test(subtitle);
+      const labeledIncome=salary||incomeLabel.test(subtitle);
+      const labeledPurchase=purchaseLabel.test(subtitle);
+      if (/^(исходящие переводы|переводы)$/iu.test(subtitle)) {pending='';continue;}
+      const [,sign,whole,fraction]=signed||[null,'',unsigned[1],unsigned[2]];
       let merchant=(line.slice(0,match.index).trim()||pending).slice(0,100);
       pending='';
       if (salary&&!/[a-zа-яё]{2}/iu.test(merchant)) merchant='Зарплата';
       const amount=Number(whole.replace(/\s/g,''))*100+Number(fraction||0);
       if (!/[a-zа-яё]{2}/iu.test(merchant)||!Number.isSafeInteger(amount)||amount<=0||/итого|баланс|остаток/iu.test(merchant)) continue;
-      const entry={merchant,date,amount,categoryId:''};
-      lastOperation=entry;
-      if (sign==='+') {
-        incoming.push(entry);
-        if (salary) foundSalary=true;
-      } else if (!/перевод|снятие|пополнение/iu.test(merchant)) purchases.push(entry);
+      if (sign==='-'&&!labeledIncome&&/перевод|снятие|пополнение/iu.test(merchant)) continue;
+      if(labeledIncome||labeledPurchase)foundBankLabel=true;
+      const entry={merchant,date,amount,categoryId:/^(супермаркеты|продукты)$/iu.test(subtitle)?'smart-food':''};
+      if ((sign==='-'&&labeledIncome)||(sign==='+'&&labeledPurchase)||(!sign&&!labeledIncome)) uncertain.push(entry);
+      else if (sign==='+'||labeledIncome) incoming.push(entry);
+      else purchases.push(entry);
     }
-    const labels=rows.join('\n');
-    const hasTransferLabel=/входящ(?:ий|ие)\s+перевод/iu.test(labels);
-    const isBank=foundHeader||foundSalary||(incoming.length>0&&hasTransferLabel)||
-      (purchases.length+incoming.length>=2&&/супермаркеты|исходящие переводы/iu.test(labels));
-    return {isBank,purchases,incoming};
+    const isBank=foundHeader||foundBankLabel;
+    return {isBank,purchases,incoming,uncertain};
   }
 
   window.financeReceipt = {recognize, suggest, bankOperations};
