@@ -54,7 +54,7 @@
     ));
   }
 
-  async function recognize(file, signal, progress) {
+  async function recognize(file, signal, progress, defaultYear) {
     const image = await prepareImage(file);
     checkAbort(signal);
     const tesseract = await loadEngine();
@@ -76,8 +76,17 @@
     try {
       worker = await Promise.race([loaded, aborted]);
       checkAbort(signal);
-      const result = await Promise.race([worker.recognize(image), aborted]);
-      return result.data.text;
+      const read = () => Promise.race([worker.recognize(image, {}, {text:true,tsv:true}), aborted]);
+      const first=(await read()).data;
+      const primary=bankOperations(first,defaultYear);
+      if (!primary.isBank && suggest(first.text).total) return {...first, bank:primary};
+      await worker.setParameters({tessedit_pageseg_mode:tesseract.PSM.SPARSE_TEXT});
+      const second=(await read()).data;
+      const alternate=bankOperations(second,defaultYear);
+      if (alternate.isBank && (!primary.isBank || alternate.purchases.length+alternate.incoming.length>primary.purchases.length+primary.incoming.length))
+        return {...second, bank:alternate};
+      if (!primary.isBank && suggest(second.text).total) return {...second, bank:alternate};
+      return {...first, bank:primary};
     } finally {
       signal.removeEventListener('abort', abort);
       if (worker) await worker.terminate();
@@ -109,5 +118,67 @@
     return {merchant:merchant.slice(0, 100), total, date};
   }
 
-  window.financeReceipt = {recognize, suggest};
+
+  const russianMonths = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+  const dayHeader = new RegExp('^(\\d{1,2})\\s+('+russianMonths.join('|')+')(?:\\s+(20\\d{2}))?(?=\\s|$)', 'iu');
+  const signedAmount = /([+-])\s*((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+)|\d+)(?:[,.](\d{2}))?\s*(?:₽|руб\.?|RUB|[РP])?\s*$/iu;
+
+  function visualRows(tsv, text) {
+    const words = tsv.split(/\r?\n/).flatMap(line => {
+      const cells = line.split('\t');
+      if (cells[0] !== '5' || !cells[11]?.trim()) return [];
+      const [left, top, , height] = cells.slice(6, 10).map(Number);
+      return [{left, center:top+height/2, height, value:cells[11].trim()}];
+    }).sort((left,right)=>left.center-right.center);
+    if (!words.length) return text.split(/\r?\n/);
+    const rows = [];
+    for (const word of words) {
+      const row=rows.at(-1);
+      if (row && Math.abs(word.center-row.center) <= Math.max(4, Math.min(word.height,row.height)*0.55)) {
+        row.words.push(word);
+      } else rows.push({center:word.center,height:word.height,words:[word]});
+    }
+    return rows.map(row=>row.words.sort((left,right)=>left.left-right.left).map(word=>word.value).join(' '));
+  }
+
+  function bankOperations(result, defaultYear) {
+    const rows = visualRows(result.tsv || '',result.text || '');
+    const purchases=[], incoming=[];
+    let date='', foundHeader=false, pending='', lastOperation=null;
+    const categoryLine=/^(супермаркеты|продукты|кафе и рестораны|транспорт|аптеки|входящие переводы|исходящие переводы|переводы|прочее|покупки)$/iu;
+    for (const raw of rows) {
+      const line=raw.trim().replace(/[−–—‒]/gu,'-').replace(/^[|•©®]+\s*/u,'');
+      if (!line) continue;
+      const header=line.match(dayHeader);
+      if (header) {
+        date=(header[3]||defaultYear)+'-'+String(russianMonths.indexOf(header[2].toLowerCase())+1).padStart(2,'0')+'-'+header[1].padStart(2,'0');
+        foundHeader=true;
+        pending='';lastOperation=null;
+        continue;
+      }
+      if (categoryLine.test(line)) {
+        const last=purchases.at(-1);
+        if (last && last===lastOperation && /^(исходящие переводы|переводы)$/iu.test(line)) purchases.pop();
+        if (last && last===lastOperation && /^(супермаркеты|продукты)$/iu.test(line)) last.categoryId='smart-food';
+        continue;
+      }
+      const amountMatch=line.match(signedAmount);
+      if (!amountMatch) {
+        pending=/[a-zа-яё]{2}/iu.test(line) && !/\d+[,.]\d+|\b(?:RUB|TOTAL)\b|итого|остаток|баланс/iu.test(line)?line:'';
+        continue;
+      }
+      const merchant=(line.slice(0,amountMatch.index).trim()||pending).slice(0,100);
+      pending='';
+      const amount=Number(amountMatch[2].replace(/\s/g,''))*100+Number(amountMatch[3]||0);
+      if (!/[a-zа-яё]{2}/iu.test(merchant)||!Number.isSafeInteger(amount)||amount<=0||/итого|баланс|остаток/iu.test(merchant)) continue;
+      const entry={merchant,date,amount,categoryId:''};
+      lastOperation=entry;
+      if (amountMatch[1]==='+') incoming.push(entry);
+      else if (!/перевод|снятие|пополнение/iu.test(merchant)) purchases.push(entry);
+    }
+    const isBank=foundHeader || (purchases.length+incoming.length>=2 && /супермаркеты|входящие переводы|исходящие переводы/iu.test(rows.join('\n')));
+    return {isBank,purchases,incoming};
+  }
+
+  window.financeReceipt = {recognize, suggest, bankOperations};
 })();
