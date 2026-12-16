@@ -504,6 +504,37 @@ jobs:
               assert.equal(await freshMain.locator('#smartIncomeJournal .row').count(),2);
               assert.match(await freshMain.locator('#smartActualIncome').textContent(),/1\s*105/);
               console.log('PASS mixed and incoming-only screenshots persist transfers separately from expenses and survive backup restore');
+              const salaryDraft=await freshMain.evaluate(()=>window.financeReceipt.bankOperations({
+                text:['Вчера, 15 декабря −180 ₽','Тестовая покупка −180 ₽','Кафе и рестораны','12345 АО ТЕСТ 124 006 , 55 ₽','Зарплата'].join('\n')
+              },'2026'));
+              assert.deepEqual(salaryDraft.purchases.map(row=>[row.amount,row.date]),[[18000,'2026-12-15']]);
+              assert.deepEqual(salaryDraft.incoming.map(row=>[row.amount,row.date]),[[12400655,'2026-12-15']]);
+              const salaryShot=await freshMain.evaluate(()=>{
+                const canvas=document.createElement('canvas');canvas.width=900;canvas.height=500;
+                const ink=canvas.getContext('2d');
+                ink.fillStyle='white';ink.fillRect(0,0,900,500);
+                ink.fillStyle='#555';ink.font='28px sans-serif';ink.fillText('Вчера, 15 декабря  −180 ₽',45,75);
+                ink.font='36px sans-serif';ink.fillStyle='#222';ink.fillText('ТЕСТОВЫЙ МАГАЗИН',150,180);
+                ink.textAlign='right';ink.fillText('−180 ₽',850,180);ink.textAlign='left';
+                ink.fillStyle='#555';ink.font='29px sans-serif';ink.fillText('Кафе и рестораны',150,218);
+                ink.font='36px sans-serif';ink.fillStyle='#222';ink.fillText('12345 АО ТЕСТ',150,355);
+                ink.fillStyle='#074ec9';ink.textAlign='right';ink.fillText('+124 006,55 ₽',850,355);ink.textAlign='left';
+                ink.fillStyle='#555';ink.font='29px sans-serif';ink.fillText('Зарплата',150,395);
+                return canvas.toDataURL('image/png').split(',')[1];
+              });
+              await freshMain.locator('#smartImportBtn').tap();
+              await freshMain.locator('#smartPhotoPicker').setInputFiles({name:'synthetic-salary.png',mimeType:'image/png',buffer:Buffer.from(salaryShot,'base64')});
+              await freshMain.locator('#smartReadReceipt').tap();
+              try{await incomeRows.locator('[data-bank-amount]').waitFor({timeout:95000});}
+              catch(error){console.log('Synthetic salary OCR',await freshMain.locator('#smartReceiptText pre').textContent(),await freshMain.locator('#smartStatus').textContent());throw error;}
+              assert.equal(await incomeRows.locator('[data-bank-amount]').inputValue(),'124006,55');
+              assert.equal(await incomeRows.locator('[data-bank-date]').inputValue(),'2026-12-15');
+              assert.equal(await expenseRows.locator('[data-bank-amount]').inputValue(),'180,00');
+              await expenseRows.locator('[data-smart-category]').selectOption('smart-cafe');
+              await freshMain.locator('#smartApply').tap();
+              await freshMain.waitForFunction(()=>/125\s*111/.test(document.querySelector('#smartActualIncome').textContent));
+              assert.match(await freshMain.locator('#smartActual').textContent(),/3\s*987/);
+              console.log('PASS screenshot labeled Yesterday records blue salary and purchase on December 15 once');
               assert.deepEqual(externalRequests,[]);
               console.log('PASS recognize a synthetic receipt locally, review, confirm, and reopen the saved expense');
               assert.deepEqual(errors,[]);
