@@ -477,7 +477,7 @@ jobs:
                 canvas.width=1050;canvas.height=300;
                 const ink=canvas.getContext('2d');
                 ink.fillStyle='white';ink.fillRect(0,0,1050,300);
-                ink.fillStyle='#222';ink.font='34px sans-serif';ink.fillText('12 декабря  +650,00 ₽',48,58);
+                ink.fillStyle='#222';ink.font='34px sans-serif';ink.fillText('История операций',48,58);
                 ink.font='37px sans-serif';ink.fillText('Тестовый отправитель',80,144);
                 ink.textAlign='right';ink.fillText('+650,00 ₽',990,144);
                 ink.textAlign='left';ink.font='25px sans-serif';ink.fillText('Входящие переводы',80,182);
@@ -489,6 +489,8 @@ jobs:
               catch(error){console.log('Synthetic transfer OCR',await freshMain.locator('#smartReceiptText pre').textContent(),await freshMain.locator('#smartStatus').textContent());throw error;}
               assert.equal(await incomeRows.locator('[data-bank-amount]').inputValue(),'650,00');
               assert.equal(await expenseRows.count(),0);
+              assert.equal(await freshMain.locator('#smartApply').isEnabled(),false);
+              await incomeRows.locator('[data-bank-date]').fill('2026-12-12');
               await freshMain.locator('#smartApply').tap();
               await freshMain.waitForFunction(()=>/1\s*105/.test(document.querySelector('#smartActualIncome').textContent));
               assert.match(await freshMain.locator('#smartActual').textContent(),/3\s*807/);
