@@ -176,7 +176,10 @@
       if (amountMatch[1]==='+') incoming.push(entry);
       else if (!/перевод|снятие|пополнение/iu.test(merchant)) purchases.push(entry);
     }
-    const isBank=foundHeader || (purchases.length+incoming.length>=2 && /супермаркеты|входящие переводы|исходящие переводы/iu.test(rows.join('\n')));
+    const labels=rows.join('\n');
+    const hasTransferLabel=/входящ(?:ий|ие)\s+перевод/iu.test(labels);
+    const isBank=foundHeader || (incoming.length>0 && hasTransferLabel) ||
+      (purchases.length+incoming.length>=2 && /супермаркеты|исходящие переводы/iu.test(labels));
     return {isBank,purchases,incoming};
   }
 
