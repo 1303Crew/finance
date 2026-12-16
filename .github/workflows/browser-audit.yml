@@ -537,7 +537,7 @@ jobs:
               assert.match(await freshMain.locator('#smartActual').textContent(),/3\s*987/);
               console.log('PASS screenshot labeled Yesterday records blue salary and purchase on December 15 once');
               await freshMain.locator('#smartPurchases summary').tap();
-              await freshMain.locator('#smartPurchases .row').filter({hasText:'Тестовый магазин 1275'}).getByRole('button').tap();
+              await freshMain.locator('#smartPurchases .row').filter({hasText:'Тестовый магазин 1275'}).locator('[data-journal-edit]').tap();
               await visible(freshMain,'#journalEditor');
               await freshMain.locator('#journalAmount').fill('0');
               await freshMain.locator('#journalSave').tap();
@@ -553,7 +553,7 @@ jobs:
               await freshMain.locator('#journalMonth').fill('2026-12');
               await freshMain.locator('#smartIncomeJournal summary').tap();
               const transfer=freshMain.locator('#smartIncomeJournal .row').filter({hasText:/650/});
-              await transfer.getByRole('button').tap();
+              await transfer.locator('[data-journal-edit]').tap();
               await visible(freshMain,'#journalEditor');
               await freshMain.locator('#journalDelete').tap();
               assert.equal(await transfer.count(),1);
