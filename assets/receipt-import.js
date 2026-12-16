@@ -120,8 +120,16 @@
 
 
   const russianMonths = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
-  const dayHeader = new RegExp('^(\\d{1,2})\\s+('+russianMonths.join('|')+')(?:\\s+(20\\d{2}))?(?=\\s|$)', 'iu');
+  const dayHeader = new RegExp('^(?:(?:сегодня|вчера)\\s*,?\\s+)?(\\d{1,2})\\s+('+russianMonths.join('|')+')(?:\\s+(20\\d{2}))?(?=\\s|$)', 'iu');
   const signedAmount = /([+-])\s*((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+)|\d+)(?:[,.](\d{2}))?\s*(?:₽|руб\.?|RUB|[РP])?\s*$/iu;
+
+  const salaryLabel = /^(?:зарплата|заработная\s+плата)(?=\s|[.:]|$)/iu;
+  const unsignedSalaryAmount = /(?:^|\s)((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+)|\d+)(?:[,.](\d{2}))?\s*(?:₽|руб\.?|RUB|[РP])\s*$/iu;
+
+  function cleanBankLine(raw) {
+    return raw.trim().replace(/[−–—‒]/gu,'-').replace(/^[|•©®]+\s*/u,'')
+      .replace(/(\d)\s*([,.])\s*(?=\d)/gu,'$1$2');
+  }
 
   function visualRows(tsv, text) {
     const words = tsv.split(/\r?\n/).flatMap(line => {
@@ -142,17 +150,19 @@
   }
 
   function bankOperations(result, defaultYear) {
-    const rows = visualRows(result.tsv || '',result.text || '');
-    const purchases=[], incoming=[];
-    let date='', foundHeader=false, pending='', lastOperation=null;
+    const rows=visualRows(result.tsv || '',result.text || '').map(cleanBankLine).filter(Boolean);
+    const purchases=[],incoming=[];
+    let date='',foundHeader=false,pending='',lastOperation=null,foundSalary=false;
     const categoryLine=/^(супермаркеты|продукты|кафе и рестораны|транспорт|аптеки|входящие переводы|исходящие переводы|переводы|прочее|покупки)$/iu;
-    for (const raw of rows) {
-      const line=raw.trim().replace(/[−–—‒]/gu,'-').replace(/^[|•©®]+\s*/u,'');
-      if (!line) continue;
+    for (const [index,line] of rows.entries()) {
       const header=line.match(dayHeader);
       if (header) {
         date=(header[3]||defaultYear)+'-'+String(russianMonths.indexOf(header[2].toLowerCase())+1).padStart(2,'0')+'-'+header[1].padStart(2,'0');
         foundHeader=true;
+        pending='';lastOperation=null;
+        continue;
+      }
+      if (salaryLabel.test(line)&&!signedAmount.test(line)&&!unsignedSalaryAmount.test(line)) {
         pending='';lastOperation=null;
         continue;
       }
@@ -162,24 +172,32 @@
         if (last && last===lastOperation && /^(супермаркеты|продукты)$/iu.test(line)) last.categoryId='smart-food';
         continue;
       }
-      const amountMatch=line.match(signedAmount);
-      if (!amountMatch) {
+
+      const salary=salaryLabel.test(line)||salaryLabel.test(rows[index+1]||'');
+      const signed=line.match(signedAmount);
+      const unsigned=!signed&&salary?line.match(unsignedSalaryAmount):null;
+      const match=signed||unsigned;
+      if (!match) {
         pending=/[a-zа-яё]{2}/iu.test(line) && !/\d+[,.]\d+|\b(?:RUB|TOTAL)\b|итого|остаток|баланс/iu.test(line)?line:'';
         continue;
       }
-      const merchant=(line.slice(0,amountMatch.index).trim()||pending).slice(0,100);
+      const [,sign,whole,fraction]=signed||[null,'+',unsigned[1],unsigned[2]];
+      let merchant=(line.slice(0,match.index).trim()||pending).slice(0,100);
       pending='';
-      const amount=Number(amountMatch[2].replace(/\s/g,''))*100+Number(amountMatch[3]||0);
+      if (salary&&!/[a-zа-яё]{2}/iu.test(merchant)) merchant='Зарплата';
+      const amount=Number(whole.replace(/\s/g,''))*100+Number(fraction||0);
       if (!/[a-zа-яё]{2}/iu.test(merchant)||!Number.isSafeInteger(amount)||amount<=0||/итого|баланс|остаток/iu.test(merchant)) continue;
       const entry={merchant,date,amount,categoryId:''};
       lastOperation=entry;
-      if (amountMatch[1]==='+') incoming.push(entry);
-      else if (!/перевод|снятие|пополнение/iu.test(merchant)) purchases.push(entry);
+      if (sign==='+') {
+        incoming.push(entry);
+        if (salary) foundSalary=true;
+      } else if (!/перевод|снятие|пополнение/iu.test(merchant)) purchases.push(entry);
     }
     const labels=rows.join('\n');
     const hasTransferLabel=/входящ(?:ий|ие)\s+перевод/iu.test(labels);
-    const isBank=foundHeader || (incoming.length>0 && hasTransferLabel) ||
-      (purchases.length+incoming.length>=2 && /супермаркеты|исходящие переводы/iu.test(labels));
+    const isBank=foundHeader||foundSalary||(incoming.length>0&&hasTransferLabel)||
+      (purchases.length+incoming.length>=2&&/супермаркеты|исходящие переводы/iu.test(labels));
     return {isBank,purchases,incoming};
   }
 
