@@ -425,6 +425,46 @@ jobs:
               await login(freshMain);
               await freshMain.locator('#smartPurchases summary').tap();
               await waitText(freshMain,'#smartPurchases','Тестовый магазин 1275');
+              const bankShot=await freshMain.evaluate(()=>{
+                const canvas=document.createElement('canvas');
+                canvas.width=1050;canvas.height=800;
+                const ink=canvas.getContext('2d');
+                ink.fillStyle='white';ink.fillRect(0,0,1050,800);
+                ink.fillStyle='#222';ink.font='32px sans-serif';
+                ink.fillText('13 декабря  −494,91 ₽',48,58);
+                ink.fillText('11 декабря  −2037,70 ₽',48,340);
+                const operations=[
+                  [128,'Магазин Клён','−239,98 ₽','Супермаркеты'],
+                  [230,'Магазин Луна','−254,93 ₽','Супермаркеты'],
+                  [410,'Тестовый перевод','+455 ₽','Входящие переводы'],
+                  [510,'Магазин Север','−681,54 ₽','Супермаркеты'],
+                  [622,'Магазин Запад','−1 356,16 ₽','Супермаркеты']
+                ];
+                for(const [y,name,amount,category] of operations){
+                  ink.font='37px sans-serif';ink.fillText(name,80,y);
+                  ink.textAlign='right';ink.fillText(amount,990,y);ink.textAlign='left';
+                  ink.font='25px sans-serif';ink.fillText(category,80,y+40);
+                }
+                return canvas.toDataURL('image/png').split(',')[1];
+              });
+              await freshMain.locator('#smartImportBtn').tap();
+              await freshMain.locator('#smartPhotoPicker').setInputFiles({name:'synthetic-bank.png',mimeType:'image/png',buffer:Buffer.from(bankShot,'base64')});
+              await freshMain.locator('#smartReadReceipt').tap();
+              try{await freshMain.locator('#smartBankSummary').waitFor({timeout:95000});}
+              catch(error){console.log('Synthetic bank OCR',await freshMain.locator('#smartReceiptText pre').textContent(),await freshMain.locator('#smartStatus').textContent());throw error;}
+              const bankAmounts=await freshMain.locator('[data-bank-amount]').evaluateAll(inputs=>inputs.map(input=>input.value));
+              const bankDates=await freshMain.locator('[data-bank-date]').evaluateAll(inputs=>inputs.map(input=>input.value));
+              if(bankAmounts.length!==4)console.log('Synthetic bank OCR',await freshMain.locator('#smartReceiptText pre').textContent());
+              assert.deepEqual(bankAmounts,['239,98','254,93','681,54','1356,16']);
+              assert.deepEqual(bankDates,['2026-12-13','2026-12-13','2026-12-11','2026-12-11']);
+              await waitText(freshMain,'#smartIncoming','Входящие операции · 1');
+              for(const category of await freshMain.locator('[data-smart-category]').all())await category.selectOption('smart-food');
+              await freshMain.locator('#smartApply').tap();
+              await freshMain.waitForFunction(()=>/3\s*807/.test(document.querySelector('#smartActual').textContent));
+              await freshMain.reload();
+              await login(freshMain);
+              assert.equal(await freshMain.locator('#smartPurchases .row').count(),5);
+              console.log('PASS bank screenshot produces four dated purchases and excludes incoming transfer and day totals');
               assert.deepEqual(externalRequests,[]);
               console.log('PASS recognize a synthetic receipt locally, review, confirm, and reopen the saved expense');
               assert.deepEqual(errors,[]);
